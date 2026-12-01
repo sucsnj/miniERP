@@ -71,15 +71,31 @@ export default function MissingDistributorModal({
       }
 
       let total = 0;
+      let succeeded = 0;
+      let failed = 0;
+      let lastError = '';
+
       for (const xml of xmls) {
         const result = await importPayablesXml(xml, override);
         if (result.sucesso) {
+          succeeded += 1;
           total += result.registros?.length ?? 0;
         } else {
-          showToast('A distribuidora foi adicionada, mas a importação não encontrou registros novos.', 'error');
+          failed += 1;
+          if ('error' in result) lastError = result.error;
         }
       }
-      if (total > 0) showToast(`Importação concluída: ${total} registro(s) inserido(s).`, 'success');
+
+      if (failed > 0 && succeeded === 0) {
+        showToast(lastError || 'Não foi possível importar o XML.', 'error');
+      } else if (failed > 0) {
+        showToast(`Importação parcial: ${total} registro(s) inserido(s), ${failed} XML(s) com falha.`, 'info');
+      } else if (total > 0) {
+        showToast(`Importação concluída: ${total} registro(s) inserido(s).`, 'success');
+      } else {
+        showToast('Importação concluída: nenhum registro novo.', 'info');
+      }
+
       onImported(total, effectiveType);
     } catch (error) {
       showToast(error instanceof Error ? error.message : 'Erro ao importar XML.', 'error');

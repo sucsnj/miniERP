@@ -45,7 +45,8 @@ export interface ImportXmlConflictResponse {
 
 export type ImportPayablesXmlResponse =
   | ({ sucesso: true } & ImportXmlResponse)
-  | ({ sucesso: false } & ImportXmlConflictResponse);
+  | ({ sucesso: false } & ImportXmlConflictResponse)
+  | { sucesso?: false; error: string };
 
 async function parseResponse<T>(response: Response): Promise<T> {
   const text = await response.text();

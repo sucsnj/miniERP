@@ -168,7 +168,7 @@ const MonthNotes: React.FC<MonthNotesProps> = ({ year: initialYear, month: initi
                                                                 Excluir
                                                             </Button>
                                                             <Button variant="outline" size="sm" onClick={() => openConfirm(n.id, true)} style={{ fontSize: '0.75rem', padding: '2px 6px', width: 'auto', minWidth: 'fit-content' }}>
-                                                                + contas
+                                                                - contas
                                                             </Button>
                                                         </td>
                                                     )}

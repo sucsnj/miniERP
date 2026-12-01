@@ -8,6 +8,7 @@
 - `existing`: seletor com distribuidoras habilitadas já cadastradas; passa `distributorId` na requisição.
 - `new`: campos `Nome` e `Identificadores`; passa `newDistributorName`/`newDistributorAliases` e o item é criado antes de importar.
 - Ao concluir a importação, chama `onImported` com a quantidade de registros inseridos.
+- Sempre emite toast com o resultado: sucesso com a contagem, sucesso sem registros novos (nota/contas já existentes), erro quando nenhum XML importa e aviso de importação parcial.
 
 ## Relações
 
