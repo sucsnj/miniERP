@@ -86,11 +86,11 @@ const Summary: React.FC<SummaryProps> = ({ accountsYear, year, month, setYear, s
                                     </div>
                                     <div className={`${summaryStyles.summaryRow}`}>
                                         <strong>Pendente</strong>
-                                        <span className="badge">{summary.paidCount}</span>
+                                        <span className="badge">{summary.pendingCount}</span>
                                     </div>
                                     <div className={`${summaryStyles.summaryRow}`}>
                                         <strong>Acumulado anual</strong>
-                                        <span className="badge">{summary.paidCount}</span>
+                                        <span className="badge">{summary.totalCount}</span>
                                     </div>
                                 </td>
                                 <td style={{ textAlign: 'right', verticalAlign: 'top' }}>
