@@ -38,6 +38,8 @@ interface SettingsContextValue {
   autoFocusSaleInputOverride: boolean | null;
   autoFocusSaleInputDelay: number;
   autoFocusSaleInputDelayOverride: number | null;
+  uiZoom: number;
+  uiZoomOverride: number | null;
   autoConsolidationEnabled: boolean;
   autoConsolidationDay: number;
   autoConsolidationMode: 'all-previous' | 'previous-month';
@@ -60,6 +62,8 @@ interface SettingsContextValue {
   clearAutoFocusSaleInput: () => void;
   setAutoFocusSaleInputDelay: (value: number) => void;
   clearAutoFocusSaleInputDelay: () => void;
+  setUiZoom: (value: number) => void;
+  clearUiZoom: () => void;
   patchCompanySettings: (patch: CompanySettingsPatch) => Promise<boolean>;
   clearPixData: () => Promise<void>;
   upsertPixPreset: (preset: PixPreset) => Promise<void>;
@@ -104,6 +108,22 @@ function parseDelayOverride(): number | null {
   return Number.isFinite(saved) && saved >= 5 ? Math.floor(saved) : null;
 }
 
+const MIN_UI_ZOOM = 80;
+const MAX_UI_ZOOM = 120;
+const DEFAULT_UI_ZOOM = 100;
+
+function clampUiZoom(value: number): number {
+  if (!Number.isFinite(value)) return DEFAULT_UI_ZOOM;
+  return Math.min(MAX_UI_ZOOM, Math.max(MIN_UI_ZOOM, Math.round(value)));
+}
+
+function parseZoomOverride(): number | null {
+  const saved = readStoredNumber('uiZoom', Number.NaN);
+  if (!Number.isFinite(saved)) return null;
+  const rounded = Math.round(saved);
+  return rounded >= MIN_UI_ZOOM && rounded <= MAX_UI_ZOOM ? rounded : null;
+}
+
 function parseBooleanOverride(): boolean | null {
   const saved = readStoredString('autoFocusSaleInput', '');
   if (saved === 'true') return true;
@@ -136,6 +156,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const [timezoneOverride, setTimezoneOverride] = useState<string | null>(null);
   const [autoFocusSaleInputOverride, setAutoFocusSaleInputOverride] = useState<boolean | null>(null);
   const [autoFocusSaleInputDelayOverride, setAutoFocusSaleInputDelayOverride] = useState<number | null>(null);
+  const [uiZoomOverride, setUiZoomOverride] = useState<number | null>(null);
 
   useEffect(() => {
     removeStoredValue('pixKey');
@@ -149,6 +170,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       setTimezoneOverride(parseTimezoneOverride());
       setAutoFocusSaleInputOverride(parseBooleanOverride());
       setAutoFocusSaleInputDelayOverride(parseDelayOverride());
+      setUiZoomOverride(parseZoomOverride());
     }, 0);
 
     return () => window.clearTimeout(timer);
@@ -164,6 +186,17 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const timezone = timezoneOverride ?? company.timezone;
   const autoFocusSaleInput = autoFocusSaleInputOverride ?? company.autoFocusSaleInput;
   const autoFocusSaleInputDelay = autoFocusSaleInputDelayOverride ?? company.autoFocusSaleInputDelay;
+  const uiZoom = uiZoomOverride ?? DEFAULT_UI_ZOOM;
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const root = document.documentElement;
+    if (uiZoom === DEFAULT_UI_ZOOM) {
+      root.style.removeProperty('zoom');
+    } else {
+      root.style.setProperty('zoom', String(uiZoom / 100));
+    }
+  }, [uiZoom]);
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
@@ -219,6 +252,17 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const clearAutoFocusSaleInputDelay = () => {
     setAutoFocusSaleInputDelayOverride(null);
     removeStoredValue('autoFocusSaleInputDelay');
+  };
+
+  const setUiZoom = (value: number) => {
+    const zoom = clampUiZoom(value);
+    setUiZoomOverride(zoom);
+    writeStoredValue('uiZoom', zoom);
+  };
+
+  const clearUiZoom = () => {
+    setUiZoomOverride(null);
+    removeStoredValue('uiZoom');
   };
 
   const patchCompanySettingsMutation = useMutation({
@@ -307,6 +351,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         autoFocusSaleInputOverride,
         autoFocusSaleInputDelay,
         autoFocusSaleInputDelayOverride,
+        uiZoom,
+        uiZoomOverride,
         autoConsolidationEnabled: company.autoConsolidationEnabled,
         autoConsolidationDay: company.autoConsolidationDay,
         autoConsolidationMode: company.autoConsolidationMode,
@@ -329,6 +375,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         clearAutoFocusSaleInput,
         setAutoFocusSaleInputDelay,
         clearAutoFocusSaleInputDelay,
+        setUiZoom,
+        clearUiZoom,
         patchCompanySettings: handlePatchCompanySettings,
         clearPixData: clearPix,
         upsertPixPreset: handleUpsertPixPreset,

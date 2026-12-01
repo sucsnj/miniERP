@@ -42,6 +42,7 @@ const themeOptions: { value: ThemeMode; label: string }[] = [
 ];
 
 const recentSalesOptions: RecentSalesCount[] = [0, 2, 4, 6, 8];
+const zoomOptions = [80, 85, 90, 95, 100, 105, 110, 115, 120];
 const fieldScaleOptions = [
   { value: 1, label: '1x' },
   { value: 1.2, label: '1.2x' },
@@ -67,6 +68,7 @@ const SettingsPage = () => {
     autoFocusSaleInput,
     autoFocusSaleInputOverride,
     autoFocusSaleInputDelay,
+    uiZoomOverride,
     fieldScalesAvailable,
     pixKey,
     pixName,
@@ -83,6 +85,8 @@ const SettingsPage = () => {
     clearAutoFocusSaleInput,
     setAutoFocusSaleInputDelay,
     clearAutoFocusSaleInputDelay,
+    setUiZoom,
+    clearUiZoom,
     patchCompanySettings,
     clearPixData,
     upsertPixPreset,
@@ -254,6 +258,24 @@ const SettingsPage = () => {
                 <select value={themeModeOverride ?? 'company'} onChange={(event) => event.target.value === 'company' ? clearThemeMode() : setThemeMode(event.target.value as ThemeMode)} style={{ padding: '6px' }}>
                   <option value="company">Usar padrão da empresa</option>
                   {themeOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                </select>
+              </label>
+            </div>
+          </Panel>
+
+          <Panel style={MASONRY_CARD_STYLE}>
+            <div>
+              <PanelHeader title="Zoom da interface" />
+              <p style={{ margin: '0 0 8px', fontSize: '0.8rem' }}>Ajusta o tamanho geral do app neste dispositivo (80% a 120%).</p>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '0.8rem' }}>
+                Neste dispositivo
+                <select
+                  value={uiZoomOverride ?? 'default'}
+                  onChange={(event) => event.target.value === 'default' ? clearUiZoom() : setUiZoom(Number(event.target.value))}
+                  style={{ padding: '6px', width: '80%', maxWidth: '100%' }}
+                >
+                  <option value="default">Padrão (100%)</option>
+                  {zoomOptions.map((value) => <option key={value} value={value}>{value}%</option>)}
                 </select>
               </label>
             </div>
