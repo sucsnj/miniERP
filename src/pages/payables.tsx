@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { useToast } from '../hooks/useToast';
 import { usePayables } from '../hooks/usePayables';
 import {
@@ -33,6 +34,8 @@ import { useShortcuts } from '../utils/shortcuts';
 import { getDateArray, toTimestamp, now } from '../utils/date';
 import { validateRequired, validateCurrency } from '../utils/validation';
 import { useAuth } from '../contexts/AuthContext';
+import { identityFromUser } from '../utils/queryKeys';
+import { isInvoicesMonthQuery } from '../utils/queryPredicates';
 import Button from '@/components/common/Button';
 import NoteAddIcon from '@mui/icons-material/NoteAdd';
 import ImportExportIcon from '@mui/icons-material/ImportExport';
@@ -125,6 +128,7 @@ const Payables: React.FC = () => {
 
   const { showToast } = useToast();
   const { user } = useAuth();
+  const queryClient = useQueryClient();
   const isAdmin = user?.role === 'admin';
 
   const accountDistributorNames = useMemo(
@@ -542,6 +546,13 @@ const Payables: React.FC = () => {
           }}
           onImported={async (recordsCount, importType) => {
             setImportDistributorOpen(false);
+            if (user) {
+              const identity = identityFromUser(user);
+              void queryClient.invalidateQueries({
+                predicate: (query) => isInvoicesMonthQuery(query, identity),
+                refetchType: 'all',
+              });
+            }
             try {
               const r = await fetchDistributors();
               if (r?.distributors) setDistributorConfigs(r.distributors);
