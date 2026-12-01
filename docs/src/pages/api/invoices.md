@@ -16,4 +16,5 @@
 ## Notas
 
 - Quirk: no GET por período, se o banco não tem nenhuma nota, retorna `200 []` mesmo havendo resultados no período.
+- O GET por período usa o fuso do cookie `timezone` (fallback `America/Recife`) para montar o intervalo de `issue_date`, então a nota pertence ao mês do `dhEmi` no fuso escolhido.
 - Não há `PUT`; correção é via exclusão/reimportação.

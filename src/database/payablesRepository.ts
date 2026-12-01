@@ -1,5 +1,6 @@
 import { getSupabaseServerClient } from './supabase';
 import type { AuthContext } from '../utils/serverAuth';
+import { getPeriodRangeISO } from '../utils/date';
 
 type SupabaseClient = ReturnType<typeof getSupabaseServerClient>;
 
@@ -195,18 +196,15 @@ export async function cancelPayablePayment(id: string, ctx: AuthContext): Promis
 }
 
 // Invoices
-export async function listInvoicesByPeriod(year: number, month: number | undefined, ctx: AuthContext): Promise<Invoice[]> {
-  const startDate = `${year}-${String(month ?? 1).padStart(2, '0')}-01`;
-  const endDate = month
-    ? new Date(year, month, 0).toISOString().slice(0, 10)
-    : `${year}-12-31`;
+export async function listInvoicesByPeriod(year: number, month: number | undefined, ctx: AuthContext, timezone?: string): Promise<Invoice[]> {
+  const { start, end } = getPeriodRangeISO(year, month, timezone);
 
   const { data, error } = await sb()
     .from('invoices')
     .select('*')
     .eq('company_id', ctx.companyId)
-    .gte('issue_date', startDate)
-    .lte('issue_date', endDate)
+    .gte('issue_date', start)
+    .lt('issue_date', end)
     .order('issue_date', { ascending: false })
     .order('created_at', { ascending: false });
   if (error) throw error;
@@ -322,8 +320,9 @@ export async function deletePayablesByInvoiceNote(invoice: { supplierName: strin
   if (error) throw error;
 }
 
-export async function getInvoiceSumByYear(year: number, ctx: AuthContext): Promise<number> {
-  const { data, error } = await sb().from('invoices').select('amount').eq('company_id', ctx.companyId).gte('issue_date', `${year}-01-01`).lte('issue_date', `${year}-12-31`);
+export async function getInvoiceSumByYear(year: number, ctx: AuthContext, timezone?: string): Promise<number> {
+  const { start, end } = getPeriodRangeISO(year, undefined, timezone);
+  const { data, error } = await sb().from('invoices').select('amount').eq('company_id', ctx.companyId).gte('issue_date', start).lt('issue_date', end);
   if (error) throw error;
   return asArray(data).reduce((sum: number, row) => sum + toNumber(asRecord(row).amount), 0);
 }

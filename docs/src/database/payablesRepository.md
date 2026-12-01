@@ -19,3 +19,4 @@
 
 - IDs são `uuid` (strings); valores monetários usam `numeric(14,2)`.
 - Status de conta: `PENDING`/`PAID`, mapeado para `Pendente`/`Pago` nas rotas.
+- `issue_date` é `timestamptz`; `listInvoicesByPeriod`/`getInvoiceSumByYear` calculam o intervalo com `getPeriodRangeISO(year, month, timezone)` (fim exclusivo) para respeitar o fuso do app — ex.: 30/11 21:20 em UTC-03 pertence a novembro.

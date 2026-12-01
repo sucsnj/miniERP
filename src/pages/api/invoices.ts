@@ -45,7 +45,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (!yearParam) {
       return res.status(400).json({ error: 'Ano é obrigatório' });
     }
-    const invoices = await listInvoicesByPeriod(parseInt(yearParam as string), monthParam ? parseInt(monthParam as string) : undefined, ctx);
+    const invoices = await listInvoicesByPeriod(parseInt(yearParam as string), monthParam ? parseInt(monthParam as string) : undefined, ctx, req.cookies?.timezone || 'America/Recife');
 
     const allInvoices = await listAllInvoices(ctx);
     if (allInvoices.length === 0) {

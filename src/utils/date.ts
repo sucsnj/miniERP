@@ -26,6 +26,24 @@ export function getLastDayOfMonth(year: number, month: number): number {
   return dayjs(`${year}-${month}-01`).endOf('month').date();
 }
 
+// Intervalo [início, fim) de um mês/ano no fuso escolhido, em ISO (UTC).
+// Use `end` de forma exclusiva (lt) para incluir corretamente notas próximas à meia-noite.
+export function getPeriodRangeISO(
+  year: number,
+  month: number | undefined,
+  timezone: string = getTimezone(),
+): { start: string; end: string } {
+  const startMonth = month ?? 1;
+  const start = dayjs.tz(
+    `${year}-${String(startMonth).padStart(2, '0')}-01T00:00:00`,
+    timezone,
+  );
+  const end = month
+    ? start.add(1, 'month')
+    : dayjs.tz(`${year + 1}-01-01T00:00:00`, timezone);
+  return { start: start.toISOString(), end: end.toISOString() };
+}
+
 // Função genérica para criar um objeto dayjs já com timezone.
 // Se o amount já contém offset (ex: 2026-07-31T22:08:01-03:00), dayjs.tz(value, TZ)
 // ignoraria o offset e reinterpretaria como horário local — causando troca de dia.
