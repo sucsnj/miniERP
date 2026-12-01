@@ -619,8 +619,8 @@ button.button-delete {
   border-radius: 16px;
   width: 100%;
   max-width: 720px;
-  height: min(85vh, 600px);
-  max-height: calc(100vh - 32px);
+  height: min(calc(85vh / var(--ui-zoom, 1)), 600px);
+  max-height: calc((100vh / var(--ui-zoom, 1)) - 32px);
   display: flex;
   flex-direction: column;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
@@ -792,8 +792,8 @@ button.button-delete {
   }
 
   .cart-modal-container {
-    height: min(90vh, 600px);
-    max-height: calc(100vh - 20px);
+    height: min(calc(90vh / var(--ui-zoom, 1)), 600px);
+    max-height: calc((100vh / var(--ui-zoom, 1)) - 20px);
   }
 
   .cart-modal-header {
@@ -855,7 +855,7 @@ button.button-delete {
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
   width: 100%;
   max-width: 380px;
-  max-height: 90vh;
+  max-height: calc(90vh / var(--ui-zoom, 1));
   display: flex;
   flex-direction: column;
   animation: slide-up 0.25s ease-out;
@@ -1018,7 +1018,7 @@ button.button-delete {
   .modal-pix {
     max-width: none;
     border-radius: 16px 16px 0 0;
-    max-height: 90vh;
+    max-height: calc(90vh / var(--ui-zoom, 1));
   }
   .modal-overlay {
     align-items: flex-end;

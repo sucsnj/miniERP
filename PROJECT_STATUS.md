@@ -2,7 +2,7 @@
 
 > Fonte da verdade sobre o **estado atual** e o que está **pendente/futuro**. Não registra histórico: decisões e mudanças passadas ficam em `docs/` (ADRs e docs de código) e no histórico do Git. Todo agente deve ler antes de trabalhar e atualizar ao final de cada mudança.
 
-Atualizado em: **26/11/2026**
+Atualizado em: **01/12/2026**
 
 ## Resumo executivo
 
@@ -34,6 +34,7 @@ Sistema de gestão de vendas (Next.js 16 + React 19 + TypeScript + MUI + React Q
 | Cadastro/registro | defaults de categoria, marca, fornecedor e unidade usam as opções nativas (`isDefault`); layout realinhado em linhas flexíveis |
 | Códigos internos | geração automática usa prefixo `PROD`/`SERV` + 11 dígitos aleatórios únicos |
 | Notas fiscais | unicidade de `access_key` por empresa; importação tolera `23505` (ADR 0022); `/payables`: escolha Importar Valores/Itens/Ambos vem após seleção do arquivo; por padrão vem pré-selecionado “Valores”; o arquivo é reutilizado nos itens; em Ambos, preview dos itens pré-carrega em paralelo e o modal só abre após concluir valores, já carregado; fluxo de importação não fecha por clique fora nem Esc; criação de distribuidora deduplica aliases repetidos; filtro de distribuidora é digitável e também lista cadastradas; datas do filtro persistem no localStorage sem atualizar automaticamente no dia seguinte; opções legadas de Ano/Mês removidas e todas as contas são carregadas; modal de importação exibe distribuidora associada, CNPJ e valor da nota |
+| Zoom da interface e `/settings` | `uiZoom` (80%–120%) pré-aplicado em `_document.tsx` (`zoom` + `--ui-zoom`), unidades `vh`/`vw` compensadas por `--ui-zoom`, e `/settings` usa componente `Masonry` real por colunas (sem colunas vazias à direita) |
 | Offline/PWA | não implementado |
 | Teste manual | funcionalidades críticas validadas; OCR exercitado com fixtures de imagem/PDF; fluxo Supabase/auth e deploy ainda não exercitados em runtime |
 

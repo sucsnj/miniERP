@@ -1,12 +1,12 @@
 # `src/pages/_document.tsx`
 
-> Documento HTML customizado do Pages Router: define idioma e aplica o tema antes da hidratação.
+> Documento HTML customizado do Pages Router: define idioma e aplica tema e zoom antes da hidratação.
 
 ## O que faz
 
 - Renderiza `Html`, `Head`, `Main` e `NextScript` (estrutura obrigatória do Next.js).
 - Define `lang="pt-BR"` e `suppressHydrationWarning` no `<html>`.
-- Injeta um script inline que lê `localStorage['themeMode']` e aplica `data-theme` em `document.documentElement` antes da pintura, evitando flash de tema.
+- Injeta um script inline que lê `localStorage['themeMode']` (aplica `data-theme`) e `localStorage['uiZoom']` (aplica `zoom` e `--ui-zoom` quando entre 80 e 120 e diferente de 100) em `document.documentElement` antes da pintura, evitando flash de tema e salto de zoom.
 
 ## Relações
 

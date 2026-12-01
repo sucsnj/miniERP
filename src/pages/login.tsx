@@ -79,7 +79,7 @@ export default function LoginPage() {
       <Head>
         <title>MinErp</title>
       </Head>
-      <main style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', background: 'var(--background)' }}>
+      <main style={{ minHeight: 'calc(100vh / var(--ui-zoom, 1))', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', background: 'var(--background)' }}>
         <section style={{ width: '100%', maxWidth: '520px', padding: '24px', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', background: 'var(--surface-strong)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <h1 style={{ margin: 0, fontSize: '1.35rem' }}>MinErp</h1>
           {sessionExpired && (
@@ -94,7 +94,7 @@ export default function LoginPage() {
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '8px',
-                width: 'min(360px, calc(100vw - 48px))',
+                width: 'min(360px, calc((100vw / var(--ui-zoom, 1)) - 48px))',
                 padding: '16px',
                 border: '1px solid var(--warning)',
                 borderRadius: 'var(--radius-lg)',

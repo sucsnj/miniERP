@@ -222,6 +222,7 @@ Este arquivo é o ponto de partida para navegar pela documentação do projeto.
 - [src/components/common/PageShell.md](src/components/common/PageShell.md) - casca padrão de página.
 - [src/components/common/PageHeader.md](src/components/common/PageHeader.md) - cabeçalho padrão de página.
 - [src/components/common/PageGrid.md](src/components/common/PageGrid.md) - grid padrão de página.
+- [src/components/common/Masonry.md](src/components/common/Masonry.md) - container masonry real com distribuição pela menor coluna.
 - [src/components/common/Panel.md](src/components/common/Panel.md) - painel padrão.
 - [src/components/common/PanelHeader.md](src/components/common/PanelHeader.md) - cabeçalho padrão de painel.
 - [src/components/common/Skeleton.md](src/components/common/Skeleton.md) - helper de skeleton loading (blocos, texto, tabela, cards, página).

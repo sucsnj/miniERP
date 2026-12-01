@@ -86,6 +86,7 @@
 
   --control-height: 42px;
   --nav-height: 56px;
+  --ui-zoom: 1;
   --z-nav: 1000;
   --z-modal: 1100;
   --z-toast: 1200;

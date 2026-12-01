@@ -5,6 +5,7 @@ import PageHeader from '@/components/common/PageHeader';
 import Panel from '@/components/common/Panel';
 import PanelHeader from '@/components/common/PanelHeader';
 import Button from '@/components/common/Button';
+import Masonry from '@/components/common/Masonry';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { useToast } from '../hooks/useToast';
 import { useAuth } from '../contexts/AuthContext';
@@ -16,7 +17,6 @@ import {
   type PixPreset,
 } from '../contexts/SettingsContext';
 import {
-  MASONRY_STYLE,
   MASONRY_CARD_STYLE,
   MASONRY_FORM_STYLE,
 } from '../utils/layout';
@@ -243,7 +243,7 @@ const SettingsPage = () => {
       <Head><title>Configurações</title></Head>
       <PageShell>
         <PageHeader title="Configurações" description="Padrão da empresa; cada dispositivo pode usar um override local." />
-        <div style={MASONRY_STYLE}>
+        <Masonry>
           <Panel style={MASONRY_CARD_STYLE}>
             <div>
               <PanelHeader title="Tema" />
@@ -410,7 +410,7 @@ const SettingsPage = () => {
             <div>
               <PanelHeader title="Ampliação dos campos" />
               <p style={{ margin: '0 0 8px', fontSize: '0.8rem' }}>Amplia individualmente Data, Valor e Observações no registro de vendas.</p>
-              {isAdmin && !fieldScalesAvailable && <p role="alert" style={{ color: 'var(--danger)', fontSize: '0.8rem' }}>Ampliação indisponível: aplique <code>supabase/migrations/0026-add-sale-field-scales.sql</code>.</p>}
+              {isAdmin && !fieldScalesAvailable && <p role="alert" style={{ color: 'var(--danger)', fontSize: '0.8rem' }}>Ampliação indisponível.</p>}
               {adminOnlyControls(
                 'Padrão da empresa',
                 fieldScalesAvailable
@@ -508,7 +508,7 @@ const SettingsPage = () => {
               )}
             </Panel>
           </form>
-        </div>
+        </Masonry>
       </PageShell>
     </>
   );

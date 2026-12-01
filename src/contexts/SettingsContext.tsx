@@ -193,8 +193,11 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     if (uiZoom === DEFAULT_UI_ZOOM) {
       root.style.removeProperty('zoom');
+      root.style.removeProperty('--ui-zoom');
     } else {
-      root.style.setProperty('zoom', String(uiZoom / 100));
+      const zoomFactor = String(uiZoom / 100);
+      root.style.setProperty('zoom', zoomFactor);
+      root.style.setProperty('--ui-zoom', zoomFactor);
     }
   }, [uiZoom]);
 

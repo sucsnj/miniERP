@@ -6,21 +6,13 @@ export const CARDS_GRID_STYLE: CSSProperties = {
   gap: '12px',
 };
 
-export const MASONRY_STYLE: CSSProperties = {
-  columnWidth: '260px',
-  columnGap: '12px',
-};
-
 export const MASONRY_CARD_STYLE: CSSProperties = {
   padding: '10px',
-  display: 'flow-root',
   width: '100%',
-  marginBottom: '12px',
-  breakInside: 'avoid',
+  marginBottom: 0,
 };
 
 export const MASONRY_FORM_STYLE: CSSProperties = {
   width: '100%',
-  marginBottom: '12px',
-  breakInside: 'avoid',
+  marginBottom: 0,
 };
