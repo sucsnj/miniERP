@@ -71,7 +71,7 @@ const PayablesPaymentModal: React.FC<PaymentModalProps> = ({
           onChange={(event) => setPaymentSource(event.target.value)}
           onKeyDown={handleInputKeyDown}
           placeholder="Digite ou selecione"
-          aria-label={account ? `Local, meio ou banco do pagamento de ${account.supplierName}` : 'Local, meio ou banco do pagamento'}
+          aria-label={account ? `Local do pagamento de ${account.supplierName}` : 'Local do pagamento'}
         />
         <datalist id="payables-payment-source-options">
           {paymentSourceOptions.map((option) => <option key={option} value={option} />)}

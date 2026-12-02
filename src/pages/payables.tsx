@@ -14,6 +14,7 @@ import {
 } from '../services/payablesService';
 import { previewInvoiceItems, type ImportedProduct } from '../services/productsService';
 import { findDistributor } from '../utils/distributors';
+import { matchesPayableSearch } from '../utils/payables';
 import MissingDistributorModal from '@/components/payables/MissingDistributorModal';
 import { fetchDistributors } from '../services/adminService';
 import { writeStoredValue } from '../utils/storage';
@@ -433,13 +434,11 @@ const Payables: React.FC = () => {
 
   const filteredAccounts = useMemo(() => {
     return accountsYear.filter((account) => {
-      const matchesDistribuidora = account.supplierName
-        .toLowerCase()
-        .includes(distributorFilter.toLowerCase());
+      const matchesSearch = matchesPayableSearch(account, distributorFilter);
       const matchesStatus = statusFilter === 'Todos' || account.status === statusFilter;
       const matchesDueDateFrom = dueDateFromFilter ? account.dueDate >= dueDateFromFilter : true;
       const matchesDueDateTo = dueDateToFilter ? account.dueDate <= dueDateToFilter : true;
-      return matchesDistribuidora && matchesStatus && matchesDueDateFrom && matchesDueDateTo;
+      return matchesSearch && matchesStatus && matchesDueDateFrom && matchesDueDateTo;
     });
   }, [accountsYear, distributorFilter, statusFilter, dueDateFromFilter, dueDateToFilter]);
 

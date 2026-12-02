@@ -92,11 +92,11 @@ const PayablesFilterPanel: React.FC<PayablesFilterPanelProps> = ({
         <div className={styles.filterBar}>
           <div>
             <label>
-              Distribuidora
+              Buscar em contas
               <div className={styles.filterCombobox} ref={distributorComboboxRef}>
                 <input
                   type="text"
-                  placeholder="Filtrar por distribuidora"
+                  placeholder="Distribuidora, valor, documento..."
                   value={distributorFilter}
                   onFocus={() => setDistributorOptionsOpen(true)}
                   onChange={(e) => {
