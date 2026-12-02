@@ -7,6 +7,7 @@ import AppModalShell from '@/components/common/AppModalShell';
 import Button from '@/components/common/Button';
 import InlineAccountField from './InlineAccountField';
 import VisibilityIcon from '@mui/icons-material/Visibility';
+import { getPayableStatusTooltip } from '../../utils/payables';
 
 export type EditableAccountField = 'supplierName' | 'amount' | 'dueDate' | 'document' | 'bankNotes';
 
@@ -46,6 +47,10 @@ const PayablesModals: React.FC<PayablesModalsProps> = ({
   };
 
   const canEdit = canWrite && Boolean(selectedAccount);
+  const statusTooltip = selectedAccount ? getPayableStatusTooltip(selectedAccount) : '';
+  const statusAriaLabel = selectedAccount
+    ? `Status: ${selectedAccount.status}${statusTooltip === selectedAccount.status ? '' : `. ${statusTooltip}`}`
+    : '';
 
   return (
     <AppModalShell
@@ -68,17 +73,17 @@ const PayablesModals: React.FC<PayablesModalsProps> = ({
           <InlineAccountField fieldId="dueDate" label="Vencimento" value={selectedAccount.dueDate} displayValue={formatDateString(selectedAccount.dueDate, 'DD/MM/YYYY')} inputType="date" canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('dueDate')} required />
           <InlineAccountField fieldId="document" label="Documento" value={selectedAccount.document} canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('document')} required />
           <div className={styles.accountField}>
-            <span className={styles.accountFieldLabel}>Local / meio / banco do pagamento</span>
+            <span className={styles.accountFieldLabel}>Local do pagamento</span>
             <span className={styles.accountFieldValueDisabled}>{selectedAccount.paymentSource || 'Não informado'}</span>
           </div>
           <div className={styles.accountField}>
             <span className={styles.accountFieldLabel}>Status</span>
             <span
               className={`${styles.statusTooltip} ${selectedAccount.status === 'Pago' ? styles.pago : styles.pendente}`}
-              title={selectedAccount.bankNotes?.trim() || selectedAccount.status}
-              data-observacoes={selectedAccount.bankNotes?.trim() || selectedAccount.status}
+              title={statusTooltip}
+              data-observacoes={statusTooltip}
               tabIndex={0}
-              aria-label={`Status: ${selectedAccount.status}. Observações: ${selectedAccount.bankNotes?.trim() || selectedAccount.status}`}
+              aria-label={statusAriaLabel}
             >
               <select
                 className={styles.accountStatusSelect}
@@ -88,7 +93,7 @@ const PayablesModals: React.FC<PayablesModalsProps> = ({
                 onFocusCapture={() => setActiveFieldId(null)}
                 onChange={(event) => void changeStatus(event.target.value as AccountDetails['status'])}
                 aria-label="Status da conta"
-                title={selectedAccount.bankNotes?.trim() || selectedAccount.status}
+                title={statusTooltip}
               >
                 <option value="Pendente">Pendente</option>
                 <option value="Pago">Pago</option>

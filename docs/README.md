@@ -250,6 +250,7 @@ Este arquivo é o ponto de partida para navegar pela documentação do projeto.
 
 - [src/utils/README.md](src/utils/README.md) - índice dos utilitários (formatação, parsing, limpeza, clipboard, download, preço/margem/unidades, carrinho, toast e QR PIX).
 - [src/utils/env.md](src/utils/env.md) - validação centralizada das variáveis de ambiente do servidor Supabase.
+- [src/utils/payables.md](src/utils/payables.md) - formatação do tooltip de status de contas a pagar.
 
 ## Glossário
 

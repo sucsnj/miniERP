@@ -24,6 +24,7 @@
 | [forms.md](./forms.md) | Realce e mostrar/ocultar campos de formulário. |
 | [layout.md](./layout.md) | Estilos inline compartilhados de layout masonry. |
 | [number.md](./number.md) | Parsing de números e moeda. |
+| [payables.md](./payables.md) | Formatação do tooltip de status de contas a pagar. |
 | [pix.md](./pix.md) | Payload PIX EMVCo e validação de chaves. |
 | [pixActions.md](./pixActions.md) | Baixar PNG do QR Code. |
 | [pixPrintPdf.md](./pixPrintPdf.md) | Gerar PDF de impressão do PIX. |

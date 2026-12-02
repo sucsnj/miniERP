@@ -12,6 +12,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CancelIcon from '@mui/icons-material/Cancel';
 import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 import ClearAllIcon from '@mui/icons-material/ClearAll';
+import { getPayableStatusTooltip } from '../../utils/payables';
 
 interface PayablesFilterPanelProps {
   distributorFilter: string;
@@ -173,7 +174,9 @@ const PayablesFilterPanel: React.FC<PayablesFilterPanelProps> = ({
             </tr>
           </thead>
           <tbody>
-            {filteredAccounts.map((account) => (
+            {filteredAccounts.map((account) => {
+              const statusTooltip = getPayableStatusTooltip(account);
+              return (
               <tr
                 key={account.id}
                 className={styles.clickableRow}
@@ -195,7 +198,9 @@ const PayablesFilterPanel: React.FC<PayablesFilterPanelProps> = ({
                 <td>
                   <span
                     className={`${styles.status} ${styles[account.status === 'Pago' ? 'pago' : 'pendente']} status`}
-                    data-observacoes={account.bankNotes?.trim() || account.status}
+                    data-observacoes={statusTooltip}
+                    title={statusTooltip}
+                    aria-label={`Status: ${account.status}${statusTooltip === account.status ? '' : `. ${statusTooltip}`}`}
                     tabIndex={0}
                   >
                     <span className="text-responsive">
@@ -231,7 +236,8 @@ const PayablesFilterPanel: React.FC<PayablesFilterPanelProps> = ({
                   ) : null}
                 </td>
               </tr>
-            ))}
+              );
+            })}
             {filteredAccounts.length === 0 ? (
               <tr>
                 <td colSpan={6} className={styles.emptyRow}>

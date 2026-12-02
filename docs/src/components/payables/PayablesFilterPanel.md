@@ -8,11 +8,11 @@
 - O campo de distribuidora é digitável e também oferece a lista de distribuidoras cadastradas via `<datalist>`.
 - Tabela do período com a linha clicável/accessível por teclado (abre detalhes) e ações Excluir (via [ConfirmDialog](../common/ConfirmDialog.md)) e Pagar (só pendentes).
 - O botão "Ver" foi removido; a célula de ações não propaga o clique/tecla para a linha.
-- Tooltip de observações no status via `.status:hover::after` e `data-observacoes` (fallback: `Pago`/`Pendente`).
+- Tooltip do status reúne observações e local/meio de pagamento via `.status:hover::after` e `data-observacoes` (fallback: `Pago`/`Pendente`).
 
 ## Relações
 
-- **Usa:** [ConfirmDialog](../common/ConfirmDialog.md), `AccountDetails`, `formatCurrency` (`src/utils/formatter.tsx`), `payables.module.css`.
+- **Usa:** [ConfirmDialog](../common/ConfirmDialog.md), `AccountDetails`, `getPayableStatusTooltip` (`src/utils/payables.ts`), `formatCurrency` (`src/utils/formatter.tsx`), `payables.module.css`.
 - **Usado por:** `../../pages/payables.md` (recebe `filteredAccounts` já filtradas).
 
 ## Notas

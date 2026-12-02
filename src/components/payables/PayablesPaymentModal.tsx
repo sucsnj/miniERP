@@ -61,7 +61,7 @@ const PayablesPaymentModal: React.FC<PaymentModalProps> = ({
       )}
     >
       <label className={styles.paymentSourceField}>
-        Local / meio / banco do pagamento
+        Local do pagamento
         <input
           ref={inputRef}
           className={styles.accountPaymentSource}
@@ -70,7 +70,7 @@ const PayablesPaymentModal: React.FC<PaymentModalProps> = ({
           value={paymentSource}
           onChange={(event) => setPaymentSource(event.target.value)}
           onKeyDown={handleInputKeyDown}
-          placeholder="Digite ou selecione; pode deixar vazio"
+          placeholder="Digite ou selecione"
           aria-label={account ? `Local, meio ou banco do pagamento de ${account.supplierName}` : 'Local, meio ou banco do pagamento'}
         />
         <datalist id="payables-payment-source-options">
