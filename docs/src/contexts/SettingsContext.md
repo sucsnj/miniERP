@@ -9,6 +9,7 @@
 - Precedência: `localStorage` válido → `company_settings` → default do app.
 - Zoom da interface é local ao dispositivo (`uiZoom`, 80%–120%, padrão 100%) e aplicado via CSS `zoom` e `--ui-zoom` em `document.documentElement`; fora do padrão usa `uiZoom/100`.
 - Mantém dados PIX da empresa (`pixKey`, `pixName`, `pixBank`, `pixCity`) e presets compartilhados (`pixPresets`); não há override local.
+- Mantém a lista de locais/meios/bancos de pagamento compartilhada (`paymentSourceOptions`).
 - Mantém auto consolidação (`autoConsolidationEnabled`, `autoConsolidationDay`) como padrão compartilhado da empresa (sem override local).
 - Mantém ampliação compartilhada (`fieldScaleDate`, `fieldScaleValue`, `fieldScaleObservations`, `fieldScalesAvailable`) como padrão da empresa (sem override local).
 - `patchCompanySettings` atualiza `company_settings` via TanStack Query mutation; `clearPixData()` limpa o PIX vigente, mas preserva presets; `upsertPixPreset()`/`deletePixPreset()` usam mutations atômicas.

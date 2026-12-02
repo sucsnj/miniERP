@@ -1,19 +1,21 @@
 # `src/components/payables/PayablesPaymentModal.tsx`
 
-> Modal para editar observações e confirmar pagamento de uma conta.
+> Modal para selecionar o local/meio/banco usado e confirmar pagamento de uma conta.
 
 ## O que faz
 
-- Recebe `account` e `notes` editáveis; mostra textarea para Banco/Observações.
+- Recebe a conta, as opções cadastradas e o valor selecionado.
+- Campo de texto com sugestões em dropdown; aceita valor novo ou vazio.
 - Rodapé com "Cancelar" e "Confirmar pagamento".
-- Foca automaticamente na textarea ao abrir.
+- Foca automaticamente no campo ao abrir.
 
 ```ts
 interface PaymentModalProps {
   account: AccountDetails | null;
   isOpen: boolean;
-  notes: string;
-  setNotes: (value: string) => void;
+  paymentSource: string;
+  paymentSourceOptions: string[];
+  setPaymentSource: (value: string) => void;
   onClose: () => void;
   onConfirm: () => void | Promise<void>;
 }
@@ -26,5 +28,5 @@ interface PaymentModalProps {
 
 ## Notas
 
-- O pai salva as observações via `useUpdateAccount` antes de chamar `usePayAccount`.
+- O backend registra o valor selecionado na conta e o adiciona à lista da empresa na mesma operação do pagamento.
 - O pai também limpa `selectedAccount` no cancelar/confirmar; cancelar não reabre o modal de detalhes/edição.

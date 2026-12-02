@@ -68,6 +68,10 @@ const PayablesModals: React.FC<PayablesModalsProps> = ({
           <InlineAccountField fieldId="dueDate" label="Vencimento" value={selectedAccount.dueDate} displayValue={formatDateString(selectedAccount.dueDate, 'DD/MM/YYYY')} inputType="date" canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('dueDate')} required />
           <InlineAccountField fieldId="document" label="Documento" value={selectedAccount.document} canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('document')} required />
           <div className={styles.accountField}>
+            <span className={styles.accountFieldLabel}>Local / meio / banco do pagamento</span>
+            <span className={styles.accountFieldValueDisabled}>{selectedAccount.paymentSource || 'Não informado'}</span>
+          </div>
+          <div className={styles.accountField}>
             <span className={styles.accountFieldLabel}>Status</span>
             <span
               className={`${styles.statusTooltip} ${selectedAccount.status === 'Pago' ? styles.pago : styles.pendente}`}

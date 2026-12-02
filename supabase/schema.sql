@@ -132,6 +132,8 @@ create table if not exists public.company_settings (
   pix_presets jsonb not null default '[]'::jsonb,
   distributor_config jsonb not null default '[]'::jsonb
     check (jsonb_typeof(distributor_config) = 'array'),
+  payment_source_options jsonb not null default '[]'::jsonb
+    check (jsonb_typeof(payment_source_options) = 'array'),
   updated_by uuid references public.users (id),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -349,6 +351,7 @@ create table if not exists public.payables (
   document text not null,
   status text not null default 'PENDING' check (status in ('PENDING', 'PAID')),
   bank_notes text,
+  payment_source text not null default '' check (char_length(payment_source) <= 120),
   paid_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -363,6 +366,63 @@ create table if not exists public.invoices (
   amount numeric(14, 2) not null,
   created_at timestamptz not null default now()
 );
+
+create or replace function public.pay_payable_with_source(
+  p_company_id uuid,
+  p_payable_id uuid,
+  p_payment_source text
+)
+returns boolean
+language plpgsql
+set search_path = public
+as $$
+declare
+  v_source text := nullif(btrim(coalesce(p_payment_source, '')), '');
+  v_options jsonb;
+begin
+  if v_source is not null and char_length(v_source) > 120 then
+    raise exception 'Local/meio/banco do pagamento excede 120 caracteres.';
+  end if;
+
+  insert into public.company_settings (company_id)
+  values (p_company_id)
+  on conflict (company_id) do nothing;
+
+  select payment_source_options
+  into v_options
+  from public.company_settings
+  where company_id = p_company_id
+  for update;
+
+  if v_options is null or jsonb_typeof(v_options) <> 'array' then
+    v_options := '[]'::jsonb;
+  end if;
+
+  update public.payables
+  set status = 'PAID',
+      payment_source = coalesce(v_source, ''),
+      paid_at = now(),
+      updated_at = now()
+  where company_id = p_company_id
+    and id = p_payable_id;
+
+  if not found then
+    return false;
+  end if;
+
+  if v_source is not null and not exists (
+    select 1
+    from jsonb_array_elements_text(v_options) as options(value)
+    where lower(btrim(options.value)) = lower(v_source)
+  ) then
+    update public.company_settings
+    set payment_source_options = v_options || jsonb_build_array(v_source)
+    where company_id = p_company_id;
+  end if;
+
+  return true;
+end;
+$$;
 
 -- ----------------------------------------------------------------------------
 -- Medicine table search history

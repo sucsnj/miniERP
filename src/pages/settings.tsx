@@ -94,6 +94,7 @@ const SettingsPage = () => {
   } = settings;
 
   const [savingCompany, setSavingCompany] = useState(false);
+  const [paymentSourceDraft, setPaymentSourceDraft] = useState('');
   const pixFormRef = useRef<HTMLFormElement | null>(null);
   const [selectedPixPresetId, setSelectedPixPresetId] = useState('');
 
@@ -230,6 +231,30 @@ const SettingsPage = () => {
   const companyFieldScaleDate = companySettings?.fieldScaleDate ?? 1;
   const companyFieldScaleValue = companySettings?.fieldScaleValue ?? 1;
   const companyFieldScaleObservations = companySettings?.fieldScaleObservations ?? 1;
+  const paymentSourceOptions = companySettings?.paymentSourceOptions ?? [];
+
+  const addPaymentSource = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const option = paymentSourceDraft.trim();
+    if (!option || option.length > 120) {
+      showToast('Informe um local/meio de pagamento com até 120 caracteres.', 'error');
+      return;
+    }
+    if (paymentSourceOptions.some((existing) => existing.localeCompare(option, 'pt-BR', { sensitivity: 'accent' }) === 0)) {
+      showToast('Esse local/meio de pagamento já está cadastrado.', 'error');
+      return;
+    }
+
+    if (await patchCompany({ paymentSourceOptions: [...paymentSourceOptions, option] })) {
+      setPaymentSourceDraft('');
+    }
+  };
+
+  const removePaymentSource = (option: string) => {
+    void patchCompany({
+      paymentSourceOptions: paymentSourceOptions.filter((existing) => existing !== option),
+    });
+  };
 
   const adminOnlyControls = (label: string, description: string, children: React.ReactNode) => (
     <div>
@@ -405,6 +430,51 @@ const SettingsPage = () => {
           </Panel>
 
           {isAdmin && <DistributorSettings />}
+
+          {isAdmin && (
+            <Panel style={MASONRY_CARD_STYLE}>
+              <div>
+                <PanelHeader title="Locais e meios de pagamento" />
+                <p style={{ margin: '0 0 8px', fontSize: '0.8rem' }}>Opções compartilhadas sugeridas ao pagar uma conta. Novos valores usados em pagamentos são incluídos automaticamente.</p>
+                <form onSubmit={(event) => void addPaymentSource(event)} style={{ display: 'flex', gap: '8px', alignItems: 'end' }}>
+                  <label style={{ flex: 1 }}>
+                    Nova opção
+                    <input
+                      type="text"
+                      maxLength={120}
+                      value={paymentSourceDraft}
+                      onChange={(event) => setPaymentSourceDraft(event.target.value)}
+                      placeholder="Ex.: Banco, caixa, cartão..."
+                      disabled={savingCompany}
+                    />
+                  </label>
+                  <Button type="submit" size="sm" disabled={savingCompany}>Adicionar</Button>
+                </form>
+                {paymentSourceOptions.length > 0 ? (
+                  <ul style={{ display: 'grid', gap: '6px', margin: '10px 0 0', padding: 0, listStyle: 'none' }}>
+                    {paymentSourceOptions.map((option) => (
+                      <li key={option} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                        <span>{option}</span>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="ghost"
+                          iconOnly
+                          leftIcon={<DeleteIcon fontSize="small" />}
+                          onClick={() => removePaymentSource(option)}
+                          aria-label={`Remover ${option}`}
+                          title={`Remover ${option}`}
+                          disabled={savingCompany}
+                        >
+                          Remover {option}
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : <p style={{ margin: '8px 0 0', fontSize: '0.8rem', color: 'var(--muted)' }}>Nenhuma opção cadastrada.</p>}
+              </div>
+            </Panel>
+          )}
 
           <Panel style={MASONRY_CARD_STYLE}>
             <div>

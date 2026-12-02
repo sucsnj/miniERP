@@ -10,7 +10,7 @@ declare const styles: {
   readonly "accountInlineCancel": string;
   readonly "accountInlineControl": string;
   readonly "accountInlineControlWrap": string;
-  readonly "accountPaymentNotes": string;
+  readonly "accountPaymentSource": string;
   readonly "accountStatusSelect": string;
   readonly "actionsCell": string;
   readonly "agendaCard": string;
@@ -49,6 +49,7 @@ declare const styles: {
   readonly "observacoesCell": string;
   readonly "pago": string;
   readonly "panelHeader": string;
+  readonly "paymentSourceField": string;
   readonly "pendente": string;
   readonly "secondary": string;
   readonly "status": string;

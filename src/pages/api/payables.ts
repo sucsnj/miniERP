@@ -21,6 +21,7 @@ function mapPayable(p: any) {
     document: p.document,
     status: p.status === 'PAID' ? 'Pago' : 'Pendente',
     bankNotes: p.bankNotes,
+    paymentSource: p.paymentSource,
     createdAt: p.createdAt,
   };
 }
@@ -46,9 +47,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     if (action === 'pagar') {
       if (!id) return res.status(400).json({ error: 'ID da conta é obrigatório para pagar' });
+      const paymentSource = body.paymentSource ?? '';
+      if (typeof paymentSource !== 'string' || paymentSource.trim().length > 120) {
+        return res.status(400).json({ error: 'Local/meio/banco do pagamento inválido.' });
+      }
       const existing = await getPayableById(String(id), ctx);
       if (!existing) return res.status(404).json({ error: 'Conta não encontrada' });
-      await payPayable(String(id), ctx);
+      const paid = await payPayable(String(id), paymentSource, ctx);
+      if (!paid) return res.status(404).json({ error: 'Conta não encontrada' });
       return res.status(200).json({ message: 'Conta marcada como Pago' });
     }
 

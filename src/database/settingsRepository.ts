@@ -8,7 +8,7 @@ export type FieldScale = 1 | 1.2 | 1.5 | 2 | 2.5;
 export type DistributorSettings = DistributorConfig;
 const FIELD_SCALES: FieldScale[] = [1, 1.2, 1.5, 2, 2.5];
 
-const DISTRIBUTOR_CONFIG_SELECT = 'theme_mode, timezone, recent_sales_count, auto_focus_sale_input, auto_focus_sale_input_delay, auto_consolidation_enabled, auto_consolidation_day, auto_consolidation_mode, field_scale_date, field_scale_value, field_scale_observations, pix_key, pix_name, pix_bank, pix_city, pix_presets, distributor_config';
+const DISTRIBUTOR_CONFIG_SELECT = 'theme_mode, timezone, recent_sales_count, auto_focus_sale_input, auto_focus_sale_input_delay, auto_consolidation_enabled, auto_consolidation_day, auto_consolidation_mode, field_scale_date, field_scale_value, field_scale_observations, pix_key, pix_name, pix_bank, pix_city, pix_presets, distributor_config, payment_source_options';
 const LEGACY_DISTRIBUTOR_CONFIG_SELECT = 'theme_mode, timezone, recent_sales_count, auto_focus_sale_input, auto_focus_sale_input_delay, auto_consolidation_enabled, auto_consolidation_day, auto_consolidation_mode, field_scale_date, field_scale_value, field_scale_observations, pix_key, pix_name, pix_bank, pix_city, pix_presets';
 
 export interface PixPreset {
@@ -38,6 +38,7 @@ export interface CompanySettings {
   pixCity: string;
   pixPresets: PixPreset[];
   distributorConfig: DistributorConfig[];
+  paymentSourceOptions: string[];
 }
 
 export const MAX_PIX_PRESETS = 20;
@@ -91,6 +92,7 @@ export interface CompanySettingsPatch {
   pixName?: string;
   pixBank?: string;
   pixCity?: string;
+  paymentSourceOptions?: string[];
 }
 
 function parsePixPresets(value: unknown): PixPreset[] {
@@ -112,6 +114,33 @@ function parseDistributorConfig(value: unknown): DistributorConfig[] {
     return value;
   })();
   return normalizeDistributorConfig(raw) ?? [];
+}
+
+export function normalizePaymentSourceOptions(input: unknown): string[] | null {
+  if (!Array.isArray(input)) return null;
+
+  const options: string[] = [];
+  const seen = new Set<string>();
+  for (const item of input) {
+    if (typeof item !== 'string') return null;
+    const option = item.trim();
+    if (!option || option.length > 120) return null;
+
+    const normalized = option.toLocaleLowerCase('pt-BR');
+    if (!seen.has(normalized)) {
+      seen.add(normalized);
+      options.push(option);
+    }
+  }
+
+  return options;
+}
+
+function parsePaymentSourceOptions(value: unknown): string[] {
+  const raw = typeof value === 'string'
+    ? (() => { try { return JSON.parse(value) as unknown; } catch { return []; } })()
+    : value;
+  return normalizePaymentSourceOptions(raw) ?? [];
 }
 
 export interface CompanySettingsReadResult {
@@ -154,6 +183,7 @@ function mapRow(row: Record<string, unknown>, fieldScalesAvailable = true, distr
     pixCity: String(row.pix_city ?? ''),
     pixPresets: parsePixPresets(row.pix_presets),
     distributorConfig: distributorConfigAvailable ? parseDistributorConfig(row.distributor_config) : [],
+    paymentSourceOptions: parsePaymentSourceOptions(row.payment_source_options),
   };
 }
 
@@ -275,6 +305,13 @@ export async function updateCompanySettingsWithDiagnostics(
   if (patch.pixName !== undefined) row.pix_name = patch.pixName.trim();
   if (patch.pixBank !== undefined) row.pix_bank = patch.pixBank.trim();
   if (patch.pixCity !== undefined) row.pix_city = patch.pixCity.trim();
+  if (patch.paymentSourceOptions !== undefined) {
+    const options = normalizePaymentSourceOptions(patch.paymentSourceOptions);
+    if (!options) {
+      throw new Error('Lista de locais/meios de pagamento inválida.');
+    }
+    row.payment_source_options = options;
+  }
 
   const updated = await readCompanySettingsRow(ctx, 'update', row);
 

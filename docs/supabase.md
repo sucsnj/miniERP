@@ -24,6 +24,7 @@
 5.13. Para idempotência/retry seguro do registro de vendas, aplique `supabase/migrations/0027-add-sale-idempotency.sql`; adiciona `sales.idempotency_key`, índice único parcial por loja e novo parâmetro opcional em `create_sale`.
 5.14. Para reforço de sessões (rolling 14 dias, limite absoluto 30 dias e rotação de hash com grace period), aplique `supabase/migrations/0028-add-session-rotation.sql`; adiciona `previous_token_hash`, `previous_token_expires_at` e `last_rotated_at` em `sessions`.
 5.15. Para distribuição de distribuidoras por empresa, aplique `supabase/migrations/0030-add-company-settings-distributors.sql`; adiciona `company_settings.distributor_config` (JSONB array).
+5.16. Para registrar local/meio/banco em pagamentos de contas, aplique `supabase/migrations/0035-payable-payment-sources.sql`; adiciona `payables.payment_source`, a lista compartilhada `company_settings.payment_source_options` e a RPC atômica `pay_payable_with_source`.
 6. Confira em **Database → Functions** as RPCs listadas abaixo.
 
 ## Variáveis de ambiente
@@ -59,7 +60,7 @@ A validação é centralizada em `src/utils/env.ts` e falha na primeira leitura 
 | Vendas | `sales`, `sale_items`, `monthly_sales` |
 | Catálogo | `categories`, `brands`, `suppliers`, `units_of_measure`, `products`, `product_barcodes`, `product_units`, `services` |
 | Estoque | `stock_movements` |
-| Contas | `payables`, `invoices` |
+| Contas | `payables` (inclui `payment_source`), `invoices` |
 | Tabela de medicamentos | `medicine_search_history` |
 
 ## RPCs
@@ -71,6 +72,7 @@ A validação é centralizada em `src/utils/env.ts` e falha na primeira leitura 
 | `create_sale` | Cria venda + itens + saída de estoque dos produtos; exige `company_id`/`store_id`. |
 | `update_sale` | Atualiza venda/itens + reconcilia diferenças de estoque; exige `company_id`/`store_id`. |
 | `delete_sale` | Exclui a venda no tenant/loja informados (itens caem por cascade; não devolve estoque). |
+| `pay_payable_with_source` | Marca uma conta como paga e registra a opção usada na lista compartilhada da empresa na mesma transação. |
 | `create_product` / `update_product` | Produto + códigos de barras + unidades + estoque inicial/ajuste. |
 | `delete_product` | Exclui produto (dependências em cascade). |
 | `create_service` / `update_service` / `delete_service` | CRUD de serviços com código interno automático. |

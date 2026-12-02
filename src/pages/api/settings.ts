@@ -7,6 +7,7 @@ import {
   type CompanyThemeMode,
   type RecentSalesCount,
   type FieldScale,
+  normalizePaymentSourceOptions,
 } from '../../database/settingsRepository';
 
 const THEMES: CompanyThemeMode[] = ['system', 'light', 'dark'];
@@ -65,6 +66,11 @@ function parsePatch(body: unknown): CompanySettingsPatch | null {
   if (source.pixName !== undefined) patch.pixName = String(source.pixName);
   if (source.pixBank !== undefined) patch.pixBank = String(source.pixBank);
   if (source.pixCity !== undefined) patch.pixCity = String(source.pixCity);
+  if (source.paymentSourceOptions !== undefined) {
+    const options = normalizePaymentSourceOptions(source.paymentSourceOptions);
+    if (!options) return null;
+    patch.paymentSourceOptions = options;
+  }
 
   // Presets são alterados somente pelos endpoints atômicos /api/settings/pix-presets.
   if (source.pixPresets !== undefined) return null;

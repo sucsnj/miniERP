@@ -4,7 +4,7 @@
 
 ## O que faz
 
-- **Detalhes**: abre no padrão dos modais de carrinho/PIX e mostra Distribuidora, Valor, Vencimento, Documento, Status e Banco/Observações.
+- **Detalhes**: abre no padrão dos modais de carrinho/PIX e mostra Distribuidora, Valor, Vencimento, Documento, Status, local/meio/banco do pagamento e Banco/Observações.
 - O modal controla um único campo ativo; ao clicar em outro campo, a edição anterior é cancelada automaticamente.
 - Confirmação de um campo salva imediatamente (`onUpdateField`) e o pai atualiza o objeto `selectedAccount`.
 - Status é um dropdown; `hover`/`focus` no status exibe as observações da conta (ou `Pago`/`Pendente` quando vazio). Escolher outro valor executa `onStatusChange`, tratando a conta como paga/pendente.
@@ -19,3 +19,4 @@
 
 - O modal não depende de formulário compartilhado: cada campo envia sua própria atualização.
 - Edição de status desabilita durante a ação remota (`statusBusy`).
+- Escolher `Pago` abre o fluxo de seleção do local/meio/banco antes de confirmar.

@@ -39,6 +39,7 @@ export interface Payable {
   document: string;
   status: 'PENDING' | 'PAID';
   bankNotes: string | null;
+  paymentSource: string;
   paidAt: string | null;
   createdAt: string;
   updatedAt?: string;
@@ -88,6 +89,7 @@ export async function listPayablesByPeriod(year: number, month: number | undefin
       document: String(r.document ?? ''),
       status: String(r.status ?? 'PENDING').toUpperCase() === 'PAID' ? 'PAID' : 'PENDING',
       bankNotes: toStringOrNull(r.bank_notes),
+      paymentSource: String(r.payment_source ?? ''),
       paidAt: toStringOrNull(r.paid_at),
       createdAt: String(r.created_at ?? ''),
       updatedAt: toStringOrNull(r.updated_at) ?? undefined,
@@ -108,6 +110,7 @@ export async function listAllPayables(ctx: AuthContext): Promise<Payable[]> {
       document: String(r.document ?? ''),
       status: String(r.status ?? 'PENDING').toUpperCase() === 'PAID' ? 'PAID' : 'PENDING',
       bankNotes: toStringOrNull(r.bank_notes),
+      paymentSource: String(r.payment_source ?? ''),
       paidAt: toStringOrNull(r.paid_at),
       createdAt: String(r.created_at ?? ''),
       updatedAt: toStringOrNull(r.updated_at) ?? undefined,
@@ -128,6 +131,7 @@ export async function getPayableById(id: string, ctx: AuthContext): Promise<Paya
     document: String(r.document ?? ''),
     status: String(r.status ?? 'PENDING').toUpperCase() === 'PAID' ? 'PAID' : 'PENDING',
     bankNotes: toStringOrNull(r.bank_notes),
+    paymentSource: String(r.payment_source ?? ''),
     paidAt: toStringOrNull(r.paid_at),
     createdAt: String(r.created_at ?? ''),
     updatedAt: toStringOrNull(r.updated_at) ?? undefined,
@@ -185,13 +189,18 @@ export async function deletePayable(id: string, ctx: AuthContext): Promise<void>
   if (error) throw error;
 }
 
-export async function payPayable(id: string, ctx: AuthContext): Promise<void> {
-  const { error } = await sb().from('payables').update({ status: 'PAID', paid_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq('company_id', ctx.companyId).eq('id', id);
+export async function payPayable(id: string, paymentSource: string, ctx: AuthContext): Promise<boolean> {
+  const { data, error } = await sb().rpc('pay_payable_with_source', {
+    p_company_id: ctx.companyId,
+    p_payable_id: id,
+    p_payment_source: paymentSource.trim(),
+  });
   if (error) throw error;
+  return data === true;
 }
 
 export async function cancelPayablePayment(id: string, ctx: AuthContext): Promise<void> {
-  const { error } = await sb().from('payables').update({ status: 'PENDING', paid_at: null, updated_at: new Date().toISOString() }).eq('company_id', ctx.companyId).eq('id', id);
+  const { error } = await sb().from('payables').update({ status: 'PENDING', payment_source: '', paid_at: null, updated_at: new Date().toISOString() }).eq('company_id', ctx.companyId).eq('id', id);
   if (error) throw error;
 }
 

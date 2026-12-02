@@ -34,7 +34,8 @@ import { useShortcuts } from '../utils/shortcuts';
 import { getDateArray, toTimestamp, now } from '../utils/date';
 import { validateRequired, validateCurrency } from '../utils/validation';
 import { useAuth } from '../contexts/AuthContext';
-import { identityFromUser } from '../utils/queryKeys';
+import { useSettings } from '../contexts/SettingsContext';
+import { identityFromUser, tenantKeys } from '../utils/queryKeys';
 import { isInvoicesMonthQuery } from '../utils/queryPredicates';
 import Button from '@/components/common/Button';
 import NoteAddIcon from '@mui/icons-material/NoteAdd';
@@ -63,6 +64,7 @@ const Payables: React.FC = () => {
   const [documentNumber, setDocumentNumber] = useState('');
   const [bankNotes, setBankNotes] = useState('');
   const [selectedAccount, setSelectedAccount] = useState<AccountDetails | null>(null);
+  const [paymentAccount, setPaymentAccount] = useState<AccountDetails | null>(null);
   const [distributorFilter, setDistributorFilter] = useState('');
   const [extraDistributorNames, setExtraDistributorNames] = useState<string[]>([]);
   const [statusFilter, setStatusFilter] = useState<'Todos' | 'Pendente' | 'Pago'>('Todos');
@@ -88,7 +90,7 @@ const Payables: React.FC = () => {
 
   const [accountFormOpen, setAccountFormOpen] = useState(false);
   const [payModalOpen, setPayModalOpen] = useState(false);
-  const [paymentNotes, setPaymentNotes] = useState('');
+  const [paymentSource, setPaymentSource] = useState('');
   const [importDistributorOpen, setImportDistributorOpen] = useState(false);
   const [importMatchedDistributor, setImportMatchedDistributor] = useState<DistributorConfig | null>(null);
   const [importGroupQueue, setImportGroupQueue] = useState<{ matched: DistributorConfig | null; emitterName: string; emitterTaxId: string | null; invoiceTotal: string; invoiceNumber: string; xmls: string[]; file: File }[]>([]);
@@ -128,6 +130,7 @@ const Payables: React.FC = () => {
 
   const { showToast } = useToast();
   const { user } = useAuth();
+  const { companySettings } = useSettings();
   const queryClient = useQueryClient();
   const isAdmin = user?.role === 'admin';
 
@@ -303,12 +306,11 @@ const Payables: React.FC = () => {
   ): Promise<boolean> => {
     try {
       if (status === 'Pago') {
-        await payAccountMutation.mutateAsync({ id: account.id });
-        setSelectedAccount({ ...account, status: 'Pago' });
-        showToast('Conta paga com sucesso.', 'success');
+        setSelectedAccount(null);
+        openPaymentModal(account);
       } else {
         await cancelPaymentMutation.mutateAsync({ id: account.id });
-        setSelectedAccount({ ...account, status: 'Pendente' });
+        setSelectedAccount({ ...account, status: 'Pendente', paymentSource: '' });
         showToast('Pagamento cancelado e conta voltou a Pendente.', 'success');
       }
       return true;
@@ -319,22 +321,26 @@ const Payables: React.FC = () => {
   };
 
   const openPaymentModal = (account: AccountDetails) => {
-    setSelectedAccount(account);
-    setPaymentNotes(account.bankNotes ?? '');
+    setPaymentAccount(account);
+    setPaymentSource(account.paymentSource ?? '');
     setPayModalOpen(true);
   };
 
   const confirmPayment = async () => {
-    if (!selectedAccount) return;
+    if (!paymentAccount) return;
 
     try {
-      const updated = { ...selectedAccount, bankNotes: paymentNotes.trim() };
-      await updateAccountMutation.mutateAsync(updated);
-      await payAccountMutation.mutateAsync({ id: selectedAccount.id });
-      setSelectedAccount({ ...updated, status: 'Pago' });
+      await payAccountMutation.mutateAsync({
+        id: paymentAccount.id,
+        paymentSource: paymentSource.trim(),
+      });
+      if (user) {
+        const identity = identityFromUser(user);
+        await queryClient.invalidateQueries({ queryKey: tenantKeys.companySettings(identity) });
+      }
       showToast('Conta paga com sucesso.', 'success');
       setPayModalOpen(false);
-      setSelectedAccount(null);
+      setPaymentAccount(null);
     } catch (error) {
       showToast(error instanceof Error ? error.message : 'Erro ao pagar conta.', 'error');
     }
@@ -626,13 +632,14 @@ const Payables: React.FC = () => {
 
 
       <PayablesPaymentModal
-        account={selectedAccount}
+        account={paymentAccount}
         isOpen={payModalOpen}
-        notes={paymentNotes}
-        setNotes={setPaymentNotes}
+        paymentSource={paymentSource}
+        paymentSourceOptions={companySettings?.paymentSourceOptions ?? []}
+        setPaymentSource={setPaymentSource}
         onClose={() => {
           setPayModalOpen(false);
-          setSelectedAccount(null);
+          setPaymentAccount(null);
         }}
         onConfirm={confirmPayment}
       />

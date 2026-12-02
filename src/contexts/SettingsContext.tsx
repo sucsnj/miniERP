@@ -91,6 +91,7 @@ const DEFAULT_COMPANY_SETTINGS: CompanySettings = {
   pixBank: '',
   pixCity: '',
   pixPresets: [],
+  paymentSourceOptions: [],
 };
 
 function parseThemeOverride(): ThemeMode | null {

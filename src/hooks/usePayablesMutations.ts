@@ -198,14 +198,16 @@ export function usePayAccount() {
   const identity = user ? identityFromUser(user) : null;
 
   return useMutation({
-    mutationFn: (input: { id: string }) => payAccount(input.id),
+    mutationFn: (input: { id: string; paymentSource: string }) => payAccount(input.id, input.paymentSource),
     onMutate: async (input) => {
       if (!identity) return { identity, snapshots: [] as PayablesSnapshot };
       await queryClient.cancelQueries({ predicate: payablesPredicate(identity) });
       const snapshots = snapshotPayables(queryClient, identity);
       queryClient.setQueriesData<AccountDetails[]>({ predicate: payablesPredicate(identity) }, (current) =>
         current?.map((account) =>
-          account.id === input.id ? { ...account, status: 'Pago' } : account
+          account.id === input.id
+            ? { ...account, status: 'Pago', paymentSource: input.paymentSource.trim() }
+            : account
         )
       );
       return { identity, snapshots };
@@ -234,7 +236,7 @@ export function useCancelPayment() {
       const snapshots = snapshotPayables(queryClient, identity);
       queryClient.setQueriesData<AccountDetails[]>({ predicate: payablesPredicate(identity) }, (current) =>
         current?.map((account) =>
-          account.id === input.id ? { ...account, status: 'Pendente' } : account
+          account.id === input.id ? { ...account, status: 'Pendente', paymentSource: '' } : account
         )
       );
       return { identity, snapshots };

@@ -8,8 +8,9 @@ import MonetizationOnIcon from '@mui/icons-material/MonetizationOn';
 interface PaymentModalProps {
   account: AccountDetails | null;
   isOpen: boolean;
-  notes: string;
-  setNotes: (value: string) => void;
+  paymentSource: string;
+  paymentSourceOptions: string[];
+  setPaymentSource: (value: string) => void;
   onClose: () => void;
   onConfirm: () => void | Promise<void>;
 }
@@ -17,17 +18,18 @@ interface PaymentModalProps {
 const PayablesPaymentModal: React.FC<PaymentModalProps> = ({
   account,
   isOpen,
-  notes,
-  setNotes,
+  paymentSource,
+  paymentSourceOptions,
+  setPaymentSource,
   onClose,
   onConfirm,
 }) => {
-  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     if (!isOpen) return;
 
-    const animationFrame = window.requestAnimationFrame(() => textareaRef.current?.focus());
+    const animationFrame = window.requestAnimationFrame(() => inputRef.current?.focus());
     return () => window.cancelAnimationFrame(animationFrame);
   }, [isOpen]);
 
@@ -35,10 +37,10 @@ const PayablesPaymentModal: React.FC<PaymentModalProps> = ({
     <AppModalShell
       isOpen={isOpen}
       onClose={onClose}
-      title="Observações do pagamento"
+      title="Meio de pagamento"
       titleId="payables-payment-modal-title"
       icon={<MonetizationOnIcon />}
-      closeAriaLabel="Fechar observações do pagamento"
+      closeAriaLabel="Fechar meio de pagamento"
       footerRight={(
         <>
           <Button type="button" variant="outline" size="sm" onClick={onClose}>
@@ -50,15 +52,22 @@ const PayablesPaymentModal: React.FC<PaymentModalProps> = ({
         </>
       )}
     >
-      <textarea
-        ref={textareaRef}
-        className={styles.accountPaymentNotes}
-        rows={5}
-        value={notes}
-        onChange={(event) => setNotes(event.target.value)}
-        placeholder="Digite observações..."
-        aria-label={account ? `Observações do pagamento de ${account.supplierName}` : 'Observações do pagamento'}
-      />
+      <label className={styles.paymentSourceField}>
+        Local / meio / banco do pagamento
+        <input
+          ref={inputRef}
+          className={styles.accountPaymentSource}
+          list="payables-payment-source-options"
+          maxLength={120}
+          value={paymentSource}
+          onChange={(event) => setPaymentSource(event.target.value)}
+          placeholder="Digite ou selecione; pode deixar vazio"
+          aria-label={account ? `Local, meio ou banco do pagamento de ${account.supplierName}` : 'Local, meio ou banco do pagamento'}
+        />
+        <datalist id="payables-payment-source-options">
+          {paymentSourceOptions.map((option) => <option key={option} value={option} />)}
+        </datalist>
+      </label>
     </AppModalShell>
   );
 };

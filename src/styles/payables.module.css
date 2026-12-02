@@ -428,10 +428,23 @@ textarea.accountFieldControl {
   text-align: left;
 }
 
-.accountPaymentNotes {
+.paymentSourceField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--foreground);
+}
+
+.accountPaymentSource {
   width: 100%;
-  min-height: 160px;
-  resize: vertical;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-strong);
+  color: var(--foreground);
+  font: inherit;
 }
 
 .statusChip {

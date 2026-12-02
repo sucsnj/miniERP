@@ -6,6 +6,7 @@ export interface AccountDetails {
   document: string;
   status: 'Pendente' | 'Pago';
   bankNotes?: string;
+  paymentSource?: string;
   createdAt?: string;
 }
 
@@ -73,6 +74,7 @@ function mapAccount(row: Partial<AccountDetails> & Record<string, unknown>): Acc
     document: String(row.document ?? ''),
     status: status === 'PAID' || status === 'PAGO' || status === 'PAGO' ? 'Pago' : 'Pendente',
     bankNotes: row.bankNotes == null ? undefined : String(row.bankNotes),
+    paymentSource: String(row.paymentSource ?? row.payment_source ?? ''),
     createdAt: row.createdAt == null ? undefined : String(row.createdAt),
   };
 }
@@ -150,11 +152,11 @@ export const fetchAccounts = async (year?: number, month?: number): Promise<Acco
   return (Array.isArray(rows) ? rows : []).map(mapAccount);
 };
 
-export const payAccount = async (id: string | number) => {
+export const payAccount = async (id: string | number, paymentSource = '') => {
   const response = await fetch('/api/payables', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ action: 'pagar', id }),
+    body: JSON.stringify({ action: 'pagar', id, paymentSource }),
   });
   return parseResponse<AccountResponse>(response);
 };

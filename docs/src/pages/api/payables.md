@@ -1,25 +1,26 @@
-# `src/pages/api/contas.ts`
+# `src/pages/api/payables.ts`
 
 > REST de contas a pagar: listagem por período, criação, pagamento/cancelamento, atualização e exclusão.
 
 ## O que faz
 
-- `GET ?ano=&mes=`: `ano` obrigatório; retorna `AccountDetails[]` por período.
-- `POST`: `action: 'pagar'|'cancelar'` (exige `id`; 404 se não existir) ou criação — valida `distribuidora`, `valor` numérico, `vencimento` e `documento`; rejeita duplicidade distribuidora+documento.
+- `GET ?year=&month=`: sem `year`, retorna todas as contas; com `year`, filtra por período.
+- `POST`: `action: 'pagar'|'cancelar'` (exige `id`; 404 se não existir) ou criação — `pagar` aceita `paymentSource` opcional (máximo 120 caracteres) e grava a conta/lista de opções atomicamente; criação valida `supplierName`, `amount` numérico, `dueDate` e `document`; rejeita duplicidade distribuidora+documento.
 - `PUT`: atualiza (valida campos; 404 se não existir).
 - `DELETE { id }`: exclui; demais métodos → `405` (`Allow: GET, POST, PUT, DELETE`).
 
 ```ts
 // POST criação
-{ distribuidora, valor: number, vencimento, documento, bancoObservacoes? }
+{ supplierName, amount: number, dueDate, document, bankNotes? }
 // POST ação
-{ action: 'pagar' | 'cancelar', id }
+{ action: 'pagar', id, paymentSource? }
+{ action: 'cancelar', id }
 ```
 
 ## Relações
 
-- **Usa:** `src/database/contasDb.ts`.
-- **Usado por:** `payablesService` e `../payables.md`.
+- **Usa:** `src/database/payablesRepository.ts`.
+- **Usado por:** `src/services/payablesService.ts` e `../payables.md`.
 
 ## Notas
 

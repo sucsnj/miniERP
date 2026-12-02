@@ -28,6 +28,7 @@ export interface CompanySettings {
   pixBank: string;
   pixCity: string;
   pixPresets: PixPreset[];
+  paymentSourceOptions: string[];
 }
 
 export type CompanySettingsPatch = Omit<Partial<CompanySettings>, 'pixPresets'>;

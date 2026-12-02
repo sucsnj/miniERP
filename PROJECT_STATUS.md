@@ -34,6 +34,7 @@ Sistema de gestão de vendas (Next.js 16 + React 19 + TypeScript + MUI + React Q
 | Cadastro/registro | defaults de categoria, marca, fornecedor e unidade usam as opções nativas (`isDefault`); layout realinhado em linhas flexíveis |
 | Códigos internos | geração automática usa prefixo `PROD`/`SERV` + 11 dígitos aleatórios únicos |
 | Notas fiscais | unicidade de `access_key` por empresa; importação tolera `23505` (ADR 0022); `/payables`: escolha Importar Valores/Itens/Ambos vem após seleção do arquivo; por padrão vem pré-selecionado “Valores”; o arquivo é reutilizado nos itens; em Ambos, preview dos itens pré-carrega em paralelo e o modal só abre após concluir valores, já carregado; fluxo de importação não fecha por clique fora nem Esc; criação de distribuidora deduplica aliases repetidos; filtro de distribuidora é digitável e também lista cadastradas; datas do filtro persistem no localStorage sem atualizar automaticamente no dia seguinte; opções legadas de Ano/Mês removidas e todas as contas são carregadas; modal de importação exibe distribuidora associada, CNPJ e valor da nota |
+| Pagamento de contas | antes da confirmação, seleção opcional de local/meio/banco com sugestões; opção digitada é salva na conta e na lista compartilhada da empresa atomicamente; admins podem adicionar/remover sugestões em `/settings` |
 | Zoom da interface e `/settings` | `uiZoom` (80%–120%) pré-aplicado em `_document.tsx` (`zoom` + `--ui-zoom`), unidades `vh`/`vw` compensadas por `--ui-zoom`, e `/settings` usa componente `Masonry` real por colunas (sem colunas vazias à direita) |
 | Offline/PWA | não implementado |
 | Teste manual | funcionalidades críticas validadas; OCR exercitado com fixtures de imagem/PDF; fluxo Supabase/auth e deploy ainda não exercitados em runtime |
@@ -48,7 +49,7 @@ Sistema de gestão de vendas (Next.js 16 + React 19 + TypeScript + MUI + React Q
 `supabase/migrations/0022-add-atomic-pix-preset-functions.sql`, 
 `supabase/migrations/0023-add-deactivate-store-function.sql`, 
 `supabase/migrations/0024-add-auto-consolidation-mode.sql`, 
-`supabase/migrations/0025-multiple-company-bootstraps.sql`, `supabase/migrations/0026-add-sale-field-scales.sql`, `supabase/migrations/0027-add-sale-idempotency.sql`, `supabase/migrations/0028-add-session-rotation.sql`, `supabase/migrations/0030-add-company-settings-distributors.sql`.
+`supabase/migrations/0025-multiple-company-bootstraps.sql`, `supabase/migrations/0026-add-sale-field-scales.sql`, `supabase/migrations/0027-add-sale-idempotency.sql`, `supabase/migrations/0028-add-session-rotation.sql`, `supabase/migrations/0030-add-company-settings-distributors.sql`, `supabase/migrations/0035-payable-payment-sources.sql`.
 
 - **Tabela de medicamentos:** migrada para local-first (IndexedDB); não requer SQL nem API na Vercel. A limpeza de dados do site exige contato-upload novamente da planilha.
 
