@@ -20,6 +20,7 @@ export interface AppModalShellProps {
   containerClassName?: string;
   closeOnEscape?: boolean;
   closeOnOverlayClick?: boolean;
+  initialFocusRef?: React.RefObject<HTMLElement | null>;
 }
 
 export const AppModalShell: React.FC<AppModalShellProps> = ({
@@ -37,10 +38,11 @@ export const AppModalShell: React.FC<AppModalShellProps> = ({
   containerClassName,
   closeOnEscape = true,
   closeOnOverlayClick = true,
+  initialFocusRef,
 }) => {
   const dialogRef = useRef<HTMLDivElement>(null);
 
-  useFocusTrap(dialogRef, isOpen);
+  useFocusTrap(dialogRef, isOpen, initialFocusRef);
   useEscClose(isOpen && closeOnEscape, onClose);
 
   if (!isOpen || typeof document === 'undefined') return null;

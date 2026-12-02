@@ -4,7 +4,11 @@ import { useEffect } from 'react';
 let focusTrapCount = 0;
 
 // Focus trap
-const useFocusTrap = (dialogRef: React.RefObject<HTMLElement | null>, open: boolean) => {
+const useFocusTrap = (
+    dialogRef: React.RefObject<HTMLElement | null>,
+    open: boolean,
+    initialFocusRef?: React.RefObject<HTMLElement | null>
+) => {
     useEffect(() => {
         if (!open) return;
 
@@ -47,7 +51,12 @@ const useFocusTrap = (dialogRef: React.RefObject<HTMLElement | null>, open: bool
         document.addEventListener('keydown', handleKeyDown);
 
         const timeoutId = window.setTimeout(() => {
-            getFocusableElements()[0]?.focus();
+            const initialFocus = initialFocusRef?.current;
+            if (initialFocus && dialogRef.current?.contains(initialFocus)) {
+                initialFocus.focus();
+            } else {
+                getFocusableElements()[0]?.focus();
+            }
         }, 0);
 
         return () => {
@@ -60,7 +69,7 @@ const useFocusTrap = (dialogRef: React.RefObject<HTMLElement | null>, open: bool
             }
             previousActiveElement?.focus();
         };
-    }, [open, dialogRef]);
+    }, [open, dialogRef, initialFocusRef]);
 };
 
 export { useFocusTrap };

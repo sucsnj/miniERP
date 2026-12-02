@@ -7,7 +7,7 @@
 - Recebe a conta, as opções cadastradas e o valor selecionado.
 - Campo de texto com sugestões em dropdown; aceita valor novo ou vazio.
 - Rodapé com "Cancelar" e "Confirmar pagamento".
-- Foca automaticamente no campo ao abrir.
+- Abre com o campo focado; Enter confirma somente quando há texto preenchido, após aplicar a seleção do dropdown. Vazio, Enter mantém o comportamento padrão.
 
 ```ts
 interface PaymentModalProps {
@@ -17,7 +17,7 @@ interface PaymentModalProps {
   paymentSourceOptions: string[];
   setPaymentSource: (value: string) => void;
   onClose: () => void;
-  onConfirm: () => void | Promise<void>;
+  onConfirm: (paymentSource?: string) => void | Promise<void>;
 }
 ```
 

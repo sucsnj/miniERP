@@ -326,13 +326,13 @@ const Payables: React.FC = () => {
     setPayModalOpen(true);
   };
 
-  const confirmPayment = async () => {
+  const confirmPayment = async (selectedPaymentSource = paymentSource) => {
     if (!paymentAccount) return;
 
     try {
       await payAccountMutation.mutateAsync({
         id: paymentAccount.id,
-        paymentSource: paymentSource.trim(),
+        paymentSource: selectedPaymentSource.trim(),
       });
       if (user) {
         const identity = identityFromUser(user);

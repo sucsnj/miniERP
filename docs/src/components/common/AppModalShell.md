@@ -7,6 +7,7 @@
 - Exibe overlay com fechamento por clique externo e ESC (exceto quando `closeOnEscape={false}`).
 - Padroniza cabeçalho, botão fechar, badge opcional e rodapé fixo.
 - Mantém foco preso no diálogo e usa `useEscClose`.
+- `initialFocusRef` permite escolher um elemento específico para receber o foco inicial.
 
 ```ts
 interface AppModalShellProps {
@@ -23,6 +24,7 @@ interface AppModalShellProps {
   bodyClassName?: string;
   containerClassName?: string;
   closeOnEscape?: boolean;
+  initialFocusRef?: React.RefObject<HTMLElement | null>;
 }
 ```
 

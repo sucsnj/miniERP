@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import AppModalShell from '@/components/common/AppModalShell';
 import Button from '@/components/common/Button';
 import type { AccountDetails } from '../../services/payablesService';
@@ -12,7 +12,7 @@ interface PaymentModalProps {
   paymentSourceOptions: string[];
   setPaymentSource: (value: string) => void;
   onClose: () => void;
-  onConfirm: () => void | Promise<void>;
+  onConfirm: (paymentSource?: string) => void | Promise<void>;
 }
 
 const PayablesPaymentModal: React.FC<PaymentModalProps> = ({
@@ -26,12 +26,19 @@ const PayablesPaymentModal: React.FC<PaymentModalProps> = ({
 }) => {
   const inputRef = useRef<HTMLInputElement | null>(null);
 
-  useEffect(() => {
-    if (!isOpen) return;
+  const handleInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (
+      event.key !== 'Enter'
+      || event.nativeEvent.isComposing
+      || !event.currentTarget.value.trim()
+    ) return;
 
-    const animationFrame = window.requestAnimationFrame(() => inputRef.current?.focus());
-    return () => window.cancelAnimationFrame(animationFrame);
-  }, [isOpen]);
+    window.requestAnimationFrame(() => {
+      const selectedSource = inputRef.current?.value ?? paymentSource;
+      setPaymentSource(selectedSource);
+      void onConfirm(selectedSource);
+    });
+  };
 
   return (
     <AppModalShell
@@ -41,6 +48,7 @@ const PayablesPaymentModal: React.FC<PaymentModalProps> = ({
       titleId="payables-payment-modal-title"
       icon={<MonetizationOnIcon />}
       closeAriaLabel="Fechar meio de pagamento"
+      initialFocusRef={inputRef}
       footerRight={(
         <>
           <Button type="button" variant="outline" size="sm" onClick={onClose}>
@@ -61,6 +69,7 @@ const PayablesPaymentModal: React.FC<PaymentModalProps> = ({
           maxLength={120}
           value={paymentSource}
           onChange={(event) => setPaymentSource(event.target.value)}
+          onKeyDown={handleInputKeyDown}
           placeholder="Digite ou selecione; pode deixar vazio"
           aria-label={account ? `Local, meio ou banco do pagamento de ${account.supplierName}` : 'Local, meio ou banco do pagamento'}
         />
