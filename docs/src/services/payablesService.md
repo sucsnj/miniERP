@@ -16,6 +16,7 @@
 
 ## Notas
 
+- `updateAccount(id, supplierName, amount, dueDate, document, bankNotes?, paymentSource?)` envia `PUT /api/payables`; `paymentSource` só é alterado pela API quando a conta está paga.
 - `fetchAccounts(year, month?)` monta `URLSearchParams` e omite `month` quando não informado.
 - A ação `pagar` envia `POST /api/payables` com `{action, id, paymentSource}`; `paymentSource` é opcional. Cancelar continua enviando `{action, id}`.
 - Duplicidade `distribuidora+documento` é tratada pela API e retornada no JSON.

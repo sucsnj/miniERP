@@ -6,7 +6,7 @@
 
 - Usa o cliente Supabase server-side (`getSupabaseServerClient()`).
 - Lista, cria, atualiza, exclui e paga/cancela contas a pagar (`payables`), com filtro por período.
-- Registra `payment_source` na conta; `pay_payable_with_source` atualiza pagamento e lista de opções da empresa atomicamente.
+- Registra `payment_source` na conta; `pay_payable_with_source` atualiza pagamento e lista de opções da empresa atomicamente. `updatePayable` também grava `payment_source` quando o campo é informado (edição inline de contas pagas).
 - Lista, cria e exclui notas fiscais (`invoices`), busca por valor, soma por ano e filtro por período; `access_key` é único por empresa.
 - `invoiceNumberFromAccessKey` extrai o número da NF de `access_key`; `getInvoiceIssueDateForPayable` resolve a `issue_date` da nota de uma conta comparando o prefixo de `document` (número) + sufixo de sequência, priorizando o maior prefixo e a distribuidora correspondente.
 - Gerencia histórico de busca de medicamentos: buscar, salvar (upsert + poda para 25), listar recentes e limpar.

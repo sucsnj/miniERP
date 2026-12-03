@@ -259,12 +259,13 @@ const Payables: React.FC = () => {
 
   const updateAccountField = async (
     account: AccountDetails,
-    field: 'supplierName' | 'amount' | 'dueDate' | 'document' | 'bankNotes',
+    field: 'supplierName' | 'amount' | 'dueDate' | 'document' | 'bankNotes' | 'paymentSource',
     value: string
   ): Promise<boolean> => {
     const supplierName = field === 'supplierName' ? value.trim() : account.supplierName;
     const document = field === 'document' ? value.trim() : account.document;
     const dueDateField = field === 'dueDate' ? value : account.dueDate;
+    const paymentSource = field === 'paymentSource' ? value.trim() : (account.paymentSource ?? '');
     let amountValue = account.amount;
 
     if (field === 'amount') {
@@ -289,6 +290,7 @@ const Payables: React.FC = () => {
         dueDate: dueDateField,
         document,
         bankNotes: field === 'bankNotes' ? value.trim() : (account.bankNotes ?? ''),
+        paymentSource,
       };
 
       await updateAccountMutation.mutateAsync(updated);

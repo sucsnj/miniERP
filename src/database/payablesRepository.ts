@@ -208,6 +208,7 @@ export async function updatePayable(input: {
   dueDate: string;
   document: string;
   bankNotes?: string | null;
+  paymentSource?: string;
 }, ctx: AuthContext): Promise<void> {
   const { error } = await sb()
     .from('payables')
@@ -218,6 +219,7 @@ export async function updatePayable(input: {
       document: input.document,
       bank_notes: input.bankNotes ?? null,
       updated_at: new Date().toISOString(),
+      ...(input.paymentSource !== undefined ? { payment_source: input.paymentSource } : {}),
     })
     .eq('company_id', ctx.companyId)
     .eq('id', input.id);

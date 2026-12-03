@@ -99,15 +99,41 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const dueDate = body.dueDate ?? body.dueDate;
     const documentNumber = body.document ?? body.document;
     const bankNotes = body.bankNotes ?? body.bankNotes;
+    const paymentSource = body.paymentSource;
 
     if (!id || !distributor || typeof amount !== 'number' || !dueDate || !documentNumber) {
       return res.status(400).json({ error: 'Dados inválidos para atualização de conta' });
     }
 
+    if (paymentSource !== undefined && typeof paymentSource !== 'string') {
+      return res.status(400).json({ error: 'Local/meio/banco do pagamento inválido.' });
+    }
+
+    const normalizedPaymentSource = typeof paymentSource === 'string' ? paymentSource.trim() : undefined;
+    if (normalizedPaymentSource !== undefined && normalizedPaymentSource.length > 120) {
+      return res.status(400).json({ error: 'Local/meio/banco do pagamento inválido.' });
+    }
+
     const existing = await getPayableById(String(id), ctx);
     if (!existing) return res.status(404).json({ error: 'Conta não encontrada' });
 
-    await updatePayable({ id: String(id), supplierName: distributor, amount, dueDate, document: documentNumber, bankNotes }, ctx);
+    if (
+      normalizedPaymentSource !== undefined
+      && normalizedPaymentSource !== existing.paymentSource
+      && existing.status !== 'PAID'
+    ) {
+      return res.status(400).json({ error: 'Local/meio/banco do pagamento só pode ser alterado em contas pagas.' });
+    }
+
+    await updatePayable({
+      id: String(id),
+      supplierName: distributor,
+      amount,
+      dueDate,
+      document: documentNumber,
+      bankNotes,
+      ...(normalizedPaymentSource !== undefined ? { paymentSource: normalizedPaymentSource } : {}),
+    }, ctx);
     return res.status(200).json({ message: 'Conta atualizada com sucesso' });
   }
 

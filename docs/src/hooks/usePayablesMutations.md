@@ -5,7 +5,7 @@
 ## O que faz
 
 - `useCreateAccount`: optimistic insert nas listas de payables do tenant no mês/ano correspondente ao vencimento; rollback em erro; invalida payables ao finalizar.
-- `useUpdateAccount`: optimistic update do registro nas listas do tenant; rollback em erro; invalida payables ao finalizar.
+- `useUpdateAccount`: optimistic update do registro nas listas do tenant (inclui `paymentSource` quando presente); rollback em erro; invalida payables ao finalizar.
 - `useDeleteAccount`: optimistic remove do registro; rollback em erro; invalida payables ao finalizar.
 - `usePayAccount` / `useCancelPayment`: optimistic toggle de status para `Pago`/`Pendente`; rollback em erro; invalida payables ao finalizar.
 - `useImportAccountsFromXml`: invalida payables **e** invoices do tenant; não altera cache otimisticamente (importação massiva).

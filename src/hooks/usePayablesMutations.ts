@@ -66,6 +66,7 @@ export interface CreateAccountInput {
 
 export interface UpdateAccountInput extends CreateAccountInput {
   id: string;
+  paymentSource?: string;
 }
 
 const passesPeriod = (queryKey: readonly unknown[], year: number, month: number, dueDate: string) => {
@@ -133,7 +134,7 @@ export function useUpdateAccount() {
 
   return useMutation({
     mutationFn: (input: UpdateAccountInput) =>
-      updateAccount(input.id, input.supplierName, input.amount, input.dueDate, input.document, input.bankNotes),
+      updateAccount(input.id, input.supplierName, input.amount, input.dueDate, input.document, input.bankNotes, input.paymentSource),
     onMutate: async (input) => {
       if (!identity) return { identity, snapshots: [] as PayablesSnapshot };
       await queryClient.cancelQueries({ predicate: payablesPredicate(identity) });
@@ -148,6 +149,7 @@ export function useUpdateAccount() {
                 dueDate: input.dueDate,
                 document: input.document,
                 bankNotes: input.bankNotes,
+                paymentSource: input.paymentSource ?? account.paymentSource,
               }
             : account
         )

@@ -179,11 +179,12 @@ export const updateAccount = async (
   dueDate: string,
   document: string,
   bankNotes?: string,
+  paymentSource?: string,
 ) => {
   const response = await fetch('/api/payables', {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ id, supplierName, amount, dueDate, document, bankNotes }),
+    body: JSON.stringify({ id, supplierName, amount, dueDate, document, bankNotes, paymentSource }),
   });
   return parseResponse<AccountResponse>(response);
 };

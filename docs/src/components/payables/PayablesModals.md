@@ -18,6 +18,7 @@
 ## Notas
 
 - `Emissão` é exibida acima de Distribuidora apenas quando `selectedAccount.issueDate` está preenchido; é somente leitura (não entra na edição inline) e formatada em `DD/MM/YYYY`.
+- `Local do pagamento` vira campo inline editável (`fieldId="paymentSource"`) apenas quando o status é `Pago` e o usuário pode escrever; em contas `Pendente`/somente leitura permanece como valor fixo ("Não informado" quando vazio).
 - O modal não depende de formulário compartilhado: cada campo envia sua própria atualização.
 - Edição de status desabilita durante a ação remota (`statusBusy`).
 - Escolher `Pago` abre o fluxo de seleção do local/meio/banco antes de confirmar.

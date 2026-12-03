@@ -9,7 +9,7 @@ import InlineAccountField from './InlineAccountField';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import { getPayableStatusTooltip } from '../../utils/payables';
 
-export type EditableAccountField = 'supplierName' | 'amount' | 'dueDate' | 'document' | 'bankNotes';
+export type EditableAccountField = 'supplierName' | 'amount' | 'dueDate' | 'document' | 'bankNotes' | 'paymentSource';
 
 interface PayablesModalsProps {
   selectedAccount: AccountDetails | null;
@@ -81,10 +81,14 @@ const PayablesModals: React.FC<PayablesModalsProps> = ({
           <InlineAccountField fieldId="amount" label="Valor" value={selectedAccount.amount.toFixed(2)} displayValue={`R$ ${formatCurrency(selectedAccount.amount, 2)}`} inputType="number" canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('amount')} required />
           <InlineAccountField fieldId="dueDate" label="Vencimento" value={selectedAccount.dueDate} displayValue={formatDateString(selectedAccount.dueDate, 'DD/MM/YYYY')} inputType="date" canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('dueDate')} required />
           <InlineAccountField fieldId="document" label="Documento" value={selectedAccount.document} canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('document')} required />
-          <div className={styles.accountField}>
-            <span className={styles.accountFieldLabel}>Local do pagamento</span>
-            <span className={styles.accountFieldValueDisabled}>{selectedAccount.paymentSource || 'Não informado'}</span>
-          </div>
+          {canEdit && selectedAccount.status === 'Pago' ? (
+            <InlineAccountField fieldId="paymentSource" label="Local do pagamento" value={selectedAccount.paymentSource ?? ''} displayValue={selectedAccount.paymentSource || 'Não informado'} canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('paymentSource')} />
+          ) : (
+            <div className={styles.accountField}>
+              <span className={styles.accountFieldLabel}>Local do pagamento</span>
+              <span className={styles.accountFieldValueDisabled}>{selectedAccount.paymentSource || 'Não informado'}</span>
+            </div>
+          )}
           <div className={styles.accountField}>
             <span className={styles.accountFieldLabel}>Status</span>
             <span
