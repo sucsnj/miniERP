@@ -82,10 +82,10 @@ const PayablesModals: React.FC<PayablesModalsProps> = ({
           <InlineAccountField fieldId="dueDate" label="Vencimento" value={selectedAccount.dueDate} displayValue={formatDateString(selectedAccount.dueDate, 'DD/MM/YYYY')} inputType="date" canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('dueDate')} required />
           <InlineAccountField fieldId="document" label="Documento" value={selectedAccount.document} canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('document')} required />
           {canEdit && selectedAccount.status === 'Pago' ? (
-            <InlineAccountField fieldId="paymentSource" label="Local do pagamento" value={selectedAccount.paymentSource ?? ''} displayValue={selectedAccount.paymentSource || 'Não informado'} canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('paymentSource')} />
+            <InlineAccountField fieldId="paymentSource" label="Local de pagamento" value={selectedAccount.paymentSource ?? ''} displayValue={selectedAccount.paymentSource || 'Não informado'} canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('paymentSource')} />
           ) : (
             <div className={styles.accountField}>
-              <span className={styles.accountFieldLabel}>Local do pagamento</span>
+              <span className={styles.accountFieldLabel}>Local de pagamento</span>
               <span className={styles.accountFieldValueDisabled}>{selectedAccount.paymentSource || 'Não informado'}</span>
             </div>
           )}

@@ -54,7 +54,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       if (!id) return res.status(400).json({ error: 'ID da conta é obrigatório para pagar' });
       const paymentSource = body.paymentSource ?? '';
       if (typeof paymentSource !== 'string' || paymentSource.trim().length > 120) {
-        return res.status(400).json({ error: 'Local/meio/banco do pagamento inválido.' });
+        return res.status(400).json({ error: 'Local de pagamento inválido.' });
       }
       const existing = await getPayableById(String(id), ctx);
       if (!existing) return res.status(404).json({ error: 'Conta não encontrada' });
@@ -106,12 +106,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     if (paymentSource !== undefined && typeof paymentSource !== 'string') {
-      return res.status(400).json({ error: 'Local/meio/banco do pagamento inválido.' });
+      return res.status(400).json({ error: 'Local de pagamento inválido.' });
     }
 
     const normalizedPaymentSource = typeof paymentSource === 'string' ? paymentSource.trim() : undefined;
     if (normalizedPaymentSource !== undefined && normalizedPaymentSource.length > 120) {
-      return res.status(400).json({ error: 'Local/meio/banco do pagamento inválido.' });
+      return res.status(400).json({ error: 'Local de pagamento inválido.' });
     }
 
     const existing = await getPayableById(String(id), ctx);
@@ -122,7 +122,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       && normalizedPaymentSource !== existing.paymentSource
       && existing.status !== 'PAID'
     ) {
-      return res.status(400).json({ error: 'Local/meio/banco do pagamento só pode ser alterado em contas pagas.' });
+      return res.status(400).json({ error: 'Local de pagamento só pode ser alterado em contas pagas.' });
     }
 
     await updatePayable({

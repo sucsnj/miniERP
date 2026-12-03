@@ -237,11 +237,11 @@ const SettingsPage = () => {
     event.preventDefault();
     const option = paymentSourceDraft.trim();
     if (!option || option.length > 120) {
-      showToast('Informe um local/meio de pagamento com até 120 caracteres.', 'error');
+      showToast('Informe um local de pagamento com até 120 caracteres.', 'error');
       return;
     }
     if (paymentSourceOptions.some((existing) => existing.localeCompare(option, 'pt-BR', { sensitivity: 'accent' }) === 0)) {
-      showToast('Esse local/meio de pagamento já está cadastrado.', 'error');
+      showToast('Esse local de pagamento já está cadastrado.', 'error');
       return;
     }
 

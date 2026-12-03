@@ -381,7 +381,7 @@ declare
   v_options jsonb;
 begin
   if v_source is not null and char_length(v_source) > 120 then
-    raise exception 'Local/meio/banco do pagamento excede 120 caracteres.';
+    raise exception 'Local de pagamento excede 120 caracteres.';
   end if;
 
   insert into public.company_settings (company_id)

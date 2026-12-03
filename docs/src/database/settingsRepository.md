@@ -4,7 +4,7 @@
 
 ## O que faz
 
-- `getCompanySettings(ctx)`: busca/cria configuração da empresa (inclui presets PIX, auto consolidação e opções de local/meio/banco de pagamento).
+- `getCompanySettings(ctx)`: busca/cria configuração da empresa (inclui presets PIX, auto consolidação e opções de local de pagamento).
 - `updateCompanySettings(patch, ctx)`: atualiza apenas campos informados e retorna o estado atual.
 - `normalizePixPresets`: valida/serializa presets (`id`, `label` opcional, `pixKey`, `pixName`, `pixBank`, `pixCity`), no máximo 20.
 - `upsertPixPreset`/`deletePixPreset` executam funções RPC (`upsert_pix_preset`/`delete_pix_preset`) para operação atômica sob lock.

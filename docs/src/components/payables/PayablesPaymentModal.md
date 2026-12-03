@@ -1,6 +1,6 @@
 # `src/components/payables/PayablesPaymentModal.tsx`
 
-> Modal para selecionar o local/meio/banco usado e confirmar pagamento de uma conta.
+> Modal para selecionar o local de pagamento usado e confirmar pagamento de uma conta.
 
 ## O que faz
 

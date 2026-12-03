@@ -44,10 +44,10 @@ const PayablesPaymentModal: React.FC<PaymentModalProps> = ({
     <AppModalShell
       isOpen={isOpen}
       onClose={onClose}
-      title="Meio de pagamento"
+      title="Local de pagamento"
       titleId="payables-payment-modal-title"
       icon={<MonetizationOnIcon />}
-      closeAriaLabel="Fechar meio de pagamento"
+      closeAriaLabel="Fechar local de pagamento"
       initialFocusRef={inputRef}
       footerRight={(
         <>
@@ -61,7 +61,7 @@ const PayablesPaymentModal: React.FC<PaymentModalProps> = ({
       )}
     >
       <label className={styles.paymentSourceField}>
-        Local do pagamento
+        Local de pagamento
         <input
           ref={inputRef}
           className={styles.accountPaymentSource}
@@ -71,7 +71,7 @@ const PayablesPaymentModal: React.FC<PaymentModalProps> = ({
           onChange={(event) => setPaymentSource(event.target.value)}
           onKeyDown={handleInputKeyDown}
           placeholder="Digite ou selecione"
-          aria-label={account ? `Local do pagamento de ${account.supplierName}` : 'Local do pagamento'}
+          aria-label={account ? `Local de pagamento de ${account.supplierName}` : 'Local de pagamento'}
         />
         <datalist id="payables-payment-source-options">
           {paymentSourceOptions.map((option) => <option key={option} value={option} />)}

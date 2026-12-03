@@ -4,9 +4,9 @@
 
 ## O que faz
 
-- `getPayableStatusTooltip` combina observações e local/meio de pagamento quando preenchidos.
+- `getPayableStatusTooltip` combina observações e local de pagamento quando preenchidos.
 - Usa o status da conta como fallback quando não há detalhes.
-- `matchesPayableSearch` pesquisa distribuidora, observações, valor em formato bruto ou exibido, documento, status e local/meio de pagamento.
+- `matchesPayableSearch` pesquisa distribuidora, observações, valor em formato bruto ou exibido, documento, status e local de pagamento.
 
 ## Relações
 

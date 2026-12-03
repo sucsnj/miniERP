@@ -4,10 +4,10 @@
 
 ## O que faz
 
-- **Detalhes**: abre no padrão dos modais de carrinho/PIX e mostra Emissão (somente leitura, quando a conta vier de uma nota fiscal com data), Distribuidora, Valor, Vencimento, Documento, Status, local/meio/banco do pagamento e Banco/Observações.
+- **Detalhes**: abre no padrão dos modais de carrinho/PIX e mostra Emissão (somente leitura, quando a conta vier de uma nota fiscal com data), Distribuidora, Valor, Vencimento, Documento, Status, local de pagamento e Banco/Observações.
 - O modal controla um único campo ativo; ao clicar em outro campo, a edição anterior é cancelada automaticamente.
 - Confirmação de um campo salva imediatamente (`onUpdateField`) e o pai atualiza o objeto `selectedAccount`.
-- Status é um dropdown; `hover`/`focus` no status usa `getPayableStatusTooltip` para exibir as observações e o local/meio de pagamento, quando preenchidos (ou `Pago`/`Pendente` quando ambos estão vazios). Escolher outro valor executa `onStatusChange`, tratando a conta como paga/pendente.
+- Status é um dropdown; `hover`/`focus` no status usa `getPayableStatusTooltip` para exibir as observações e o local de pagamento, quando preenchidos (ou `Pago`/`Pendente` quando ambos estão vazios). Escolher outro valor executa `onStatusChange`, tratando a conta como paga/pendente.
 - O botão de pagar/cancelar não fica mais no rodapé; o rodapé mantém apenas "Fechar".
 
 ## Relações
@@ -18,7 +18,7 @@
 ## Notas
 
 - `Emissão` é exibida acima de Distribuidora apenas quando `selectedAccount.issueDate` está preenchido; é somente leitura (não entra na edição inline) e formatada em `DD/MM/YYYY`.
-- `Local do pagamento` vira campo inline editável (`fieldId="paymentSource"`) apenas quando o status é `Pago` e o usuário pode escrever; em contas `Pendente`/somente leitura permanece como valor fixo ("Não informado" quando vazio).
+- `Local de pagamento` vira campo inline editável (`fieldId="paymentSource"`) apenas quando o status é `Pago` e o usuário pode escrever; em contas `Pendente`/somente leitura permanece como valor fixo ("Não informado" quando vazio).
 - O modal não depende de formulário compartilhado: cada campo envia sua própria atualização.
 - Edição de status desabilita durante a ação remota (`statusBusy`).
-- Escolher `Pago` abre o fluxo de seleção do local/meio/banco antes de confirmar.
+- Escolher `Pago` abre o fluxo de seleção do local de pagamento antes de confirmar.
