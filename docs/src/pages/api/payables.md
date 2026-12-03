@@ -4,7 +4,7 @@
 
 ## O que faz
 
-- `GET ?year=&month=`: sem `year`, retorna todas as contas; com `year`, filtra por período.
+- `GET ?year=&month=`: sem `year`, retorna todas as contas; com `year`, filtra por período. Cada conta inclui `issueDate` quando o `document` corresponde a uma nota fiscal importada (número extraído de `invoices.access_key`); caso contrário, `issueDate` é omitido.
 - `POST`: `action: 'pagar'|'cancelar'` (exige `id`; 404 se não existir) ou criação — `pagar` aceita `paymentSource` opcional (máximo 120 caracteres) e grava a conta/lista de opções atomicamente; criação valida `supplierName`, `amount` numérico, `dueDate` e `document`; rejeita duplicidade distribuidora+documento.
 - `PUT`: atualiza (valida campos; 404 se não existir).
 - `DELETE { id }`: exclui; demais métodos → `405` (`Allow: GET, POST, PUT, DELETE`).

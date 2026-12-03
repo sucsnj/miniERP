@@ -47,6 +47,9 @@ const PayablesModals: React.FC<PayablesModalsProps> = ({
   };
 
   const canEdit = canWrite && Boolean(selectedAccount);
+  const issueDateLabel = selectedAccount?.issueDate
+    ? formatDateString(selectedAccount.issueDate, 'DD/MM/YYYY')
+    : '';
   const statusTooltip = selectedAccount ? getPayableStatusTooltip(selectedAccount) : '';
   const statusAriaLabel = selectedAccount
     ? `Status: ${selectedAccount.status}${statusTooltip === selectedAccount.status ? '' : `. ${statusTooltip}`}`
@@ -68,6 +71,12 @@ const PayablesModals: React.FC<PayablesModalsProps> = ({
     >
       {selectedAccount ? (
         <div className={styles.accountDetails}>
+          {issueDateLabel ? (
+            <div className={styles.accountField}>
+              <span className={styles.accountFieldLabel}>Emissão</span>
+              <span className={styles.accountFieldValueDisabled}>{issueDateLabel}</span>
+            </div>
+          ) : null}
           <InlineAccountField fieldId="supplierName" label="Distribuidora" value={selectedAccount.supplierName} canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('supplierName')} required />
           <InlineAccountField fieldId="amount" label="Valor" value={selectedAccount.amount.toFixed(2)} displayValue={`R$ ${formatCurrency(selectedAccount.amount, 2)}`} inputType="number" canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('amount')} required />
           <InlineAccountField fieldId="dueDate" label="Vencimento" value={selectedAccount.dueDate} displayValue={formatDateString(selectedAccount.dueDate, 'DD/MM/YYYY')} inputType="date" canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('dueDate')} required />

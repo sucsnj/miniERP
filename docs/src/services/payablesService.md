@@ -4,7 +4,7 @@
 
 ## O que faz
 
-- Expõe `AccountDetails` com campos de conta a pagar (vencimento `YYYY-MM-DD`, status `Pendente`/`Pago` e `paymentSource`).
+- Expõe `AccountDetails` com campos de conta a pagar (vencimento `YYYY-MM-DD`, status `Pendente`/`Pago`, `paymentSource` e `issueDate` opcional da nota fiscal).
 - Envia e recebe payloads tipados; `parseResponse<T>` lanca `Error` em `!response.ok` para as mutations usarem rollback.
 - importações: `importAccountsFromXml` (legacy, 1ª via); `importPayablesXml` sem lançar erro em 409 — devolve `{ sucesso: false, code: 'DISTRIBUTOR_NOT_FOUND', xmlDistributorName, availableDistributors }` para UI completar.
 - `fetchAccounts` mapeia a resposta para `AccountDetails` e lanca erro em falha.

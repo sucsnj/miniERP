@@ -8,6 +8,7 @@ export interface AccountDetails {
   bankNotes?: string;
   paymentSource?: string;
   createdAt?: string;
+  issueDate?: string;
 }
 
 interface AccountResponse {
@@ -76,6 +77,7 @@ function mapAccount(row: Partial<AccountDetails> & Record<string, unknown>): Acc
     bankNotes: row.bankNotes == null ? undefined : String(row.bankNotes),
     paymentSource: String(row.paymentSource ?? row.payment_source ?? ''),
     createdAt: row.createdAt == null ? undefined : String(row.createdAt),
+    issueDate: row.issueDate == null ? undefined : String(row.issueDate),
   };
 }
 

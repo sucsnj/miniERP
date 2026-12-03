@@ -54,6 +54,46 @@ export interface Invoice {
   createdAt: string;
 }
 
+export function invoiceNumberFromAccessKey(accessKey: string): string {
+  if (!accessKey || accessKey.length < 34) return '';
+  const parsed = parseInt(accessKey.substring(25, 34), 10);
+  return Number.isNaN(parsed) ? '' : String(parsed);
+}
+
+export function getInvoiceIssueDateForPayable(
+  payable: { supplierName: string; document: string },
+  invoices: Invoice[],
+): string | null {
+  const document = payable.document.trim();
+  if (!document) return null;
+
+  const supplierKey = payable.supplierName.trim().toLowerCase();
+  let best: Invoice | null = null;
+  let bestPrefixLength = 0;
+  let bestMatchesSupplier = false;
+
+  for (const invoice of invoices) {
+    const prefix = invoiceNumberFromAccessKey(invoice.accessKey);
+    if (!prefix || !document.startsWith(prefix)) continue;
+
+    const remainder = document.slice(prefix.length);
+    if (!/^[1-9]\d*$/.test(remainder)) continue;
+
+    const matchesSupplier = invoice.supplierName.trim().toLowerCase() === supplierKey;
+    const isBetter =
+      prefix.length > bestPrefixLength
+      || (prefix.length === bestPrefixLength && matchesSupplier && !bestMatchesSupplier);
+
+    if (isBetter) {
+      best = invoice;
+      bestPrefixLength = prefix.length;
+      bestMatchesSupplier = matchesSupplier;
+    }
+  }
+
+  return best && best.issueDate ? best.issueDate : null;
+}
+
 export interface MedicineSearchHistory {
   id: string;
   query: string;
@@ -315,9 +355,7 @@ export async function listAvailableYears(ctx: AuthContext): Promise<number[]> {
 }
 
 export async function deletePayablesByInvoiceNote(invoice: { supplierName: string; accessKey: string }, ctx: AuthContext): Promise<void> {
-  const accessKey = invoice.accessKey;
-  const nNF = accessKey && accessKey.length >= 34 ? accessKey.substring(25, 34) : '';
-  const invoiceNumber = nNF ? String(parseInt(nNF, 10)) : '';
+  const invoiceNumber = invoiceNumberFromAccessKey(invoice.accessKey);
   if (!invoiceNumber) return;
   const prefix = invoiceNumber;
   const { error } = await sb()

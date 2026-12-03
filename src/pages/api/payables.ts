@@ -2,17 +2,20 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import {
   listPayablesByPeriod,
   listAllPayables,
+  listAllInvoices,
   getPayableById,
   createPayable,
   updatePayable,
   deletePayable,
   payPayable,
   cancelPayablePayment,
+  getInvoiceIssueDateForPayable,
+  type Invoice,
+  type Payable,
 } from '../../database/payablesRepository';
 import { isAdmin, requireApiAuth } from '../../utils/serverAuth';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function mapPayable(p: any) {
+function mapPayable(p: Payable, invoices: Invoice[]) {
   return {
     id: String(p.id),
     supplierName: p.supplierName,
@@ -23,6 +26,7 @@ function mapPayable(p: any) {
     bankNotes: p.bankNotes,
     paymentSource: p.paymentSource,
     createdAt: p.createdAt,
+    issueDate: getInvoiceIssueDateForPayable(p, invoices) ?? undefined,
   };
 }
 
@@ -38,7 +42,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const accounts = yearParam
       ? await listPayablesByPeriod(parseInt(yearParam as string), monthParam ? parseInt(monthParam as string) : undefined, ctx)
       : await listAllPayables(ctx);
-    return res.status(200).json(accounts.map(mapPayable));
+    const invoices = await listAllInvoices(ctx);
+    return res.status(200).json(accounts.map((account) => mapPayable(account, invoices)));
   }
 
   if (req.method === 'POST') {
