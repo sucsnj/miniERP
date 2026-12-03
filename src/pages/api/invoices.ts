@@ -19,6 +19,7 @@ function mapInvoice(inv: any) {
     chave: inv.accessKey,
     issueDate: inv.issueDate,
     amount: inv.amount,
+    createdAt: inv.createdAt,
   };
 }
 

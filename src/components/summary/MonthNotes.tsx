@@ -8,7 +8,9 @@ import { formatCurrency } from '../../utils/formatter';
 import { formatDateString, getCurrentYear } from '../../utils/date';
 import ConfirmDialog from '@/components/common/ConfirmDialog';
 import Button from '@/components/common/Button';
+import InvoiceDetailsModal from '@/components/payables/InvoiceDetailsModal';
 import styles from '../../styles/monthNotes.module.css';
+import payablesStyles from '../../styles/payables.module.css';
 import { useAuth } from '../../contexts/AuthContext';
 import { usePendingTask } from '../../contexts/RouteLoadingContext';
 import { LIVE_TENANT_QUERY_OPTIONS } from '../../utils/queryProfiles';
@@ -60,6 +62,7 @@ const MonthNotes: React.FC<MonthNotesProps> = ({ year: initialYear, month: initi
     const [confirmOpen, setConfirmOpen] = useState(false);
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const [deleteAccounts, setDeleteAccounts] = useState(false);
+    const [detailsInvoiceId, setDetailsInvoiceId] = useState<string | null>(null);
 
     const groups = invoices.reduce<Record<string, InvoiceDetails[]>>((acc, inv) => {
         (acc[inv.supplierName] = acc[inv.supplierName] || []).push(inv);
@@ -158,12 +161,25 @@ const MonthNotes: React.FC<MonthNotesProps> = ({ year: initialYear, month: initi
                                         </thead>
                                         <tbody>
                                             {list.map((n) => (
-                                                <tr key={n.id}>
+                                                <tr
+                                                    key={n.id}
+                                                    className={payablesStyles.clickableRow}
+                                                    tabIndex={0}
+                                                    role="button"
+                                                    aria-label={`Abrir detalhes da nota de ${n.supplierName}`}
+                                                    onClick={() => setDetailsInvoiceId(n.id)}
+                                                    onKeyDown={(event) => {
+                                                        if (event.key === 'Enter' || event.key === ' ') {
+                                                            event.preventDefault();
+                                                            setDetailsInvoiceId(n.id);
+                                                        }
+                                                    }}
+                                                >
                                                     <td>{formatDateString(n.issueDate, 'DD/MM/YYYY HH:mm')}</td>
                                                     <td>{n.supplierName}</td>
                                                     <td>R$ {formatCurrency(Number(n.amount), 2)}</td>
                                                     {isAdmin && (
-                                                        <td style={{ display: 'flex', gap: '4px' }}>
+                                                        <td style={{ display: 'flex', gap: '4px' }} onClick={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>
                                                             <Button variant="danger" size="sm" onClick={() => openConfirm(n.id, false)} style={{ fontSize: '0.75rem', padding: '2px 6px', width: 'auto', minWidth: 'fit-content' }}>
                                                                 Excluir
                                                             </Button>
@@ -183,6 +199,11 @@ const MonthNotes: React.FC<MonthNotesProps> = ({ year: initialYear, month: initi
                     })}
                 </div>
             )}
+
+            <InvoiceDetailsModal
+                invoiceId={detailsInvoiceId}
+                onClose={() => setDetailsInvoiceId(null)}
+            />
 
             <ConfirmDialog
                 open={confirmOpen}

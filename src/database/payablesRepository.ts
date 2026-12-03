@@ -1,6 +1,7 @@
 import { getSupabaseServerClient } from './supabase';
 import type { AuthContext } from '../utils/serverAuth';
 import { getPeriodRangeISO } from '../utils/date';
+import { invoiceNumberFromAccessKey } from '../utils/payables';
 
 type SupabaseClient = ReturnType<typeof getSupabaseServerClient>;
 
@@ -52,12 +53,6 @@ export interface Invoice {
   issueDate: string;
   amount: number;
   createdAt: string;
-}
-
-export function invoiceNumberFromAccessKey(accessKey: string): string {
-  if (!accessKey || accessKey.length < 34) return '';
-  const parsed = parseInt(accessKey.substring(25, 34), 10);
-  return Number.isNaN(parsed) ? '' : String(parsed);
 }
 
 export function getInvoiceIssueDateForPayable(

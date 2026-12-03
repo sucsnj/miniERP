@@ -4,8 +4,8 @@
 
 ## O que faz
 
-- Expõe `InvoiceDetails` (distribuidora, chave, data_emissao `YYYY-MM-DD`, valor_nota).
-- Lista notas por período (`fetchInvoicesByPeriod`), busca por valor (`fetchInvoiceByAmount`), lista todas (`fetchAllInvoices`) e exclui (`deleteInvoice`).
+- Expõe `InvoiceDetails` (distribuidora, chave, data de emissão, valor e `createdAt` da importação).
+- Lista notas por período (`fetchInvoicesByPeriod`), busca por `id` (`fetchInvoiceById`), busca por valor (`fetchInvoiceByAmount`), lista todas (`fetchAllInvoices`) e exclui (`deleteInvoice`).
 - Envia e recebe payloads tipados; `parseResponse<T>` lanca `Error` em `!response.ok` (callback `useDeleteInvoice` usa rollback).
 - Mapeia resposta para `InvoiceDetails` (normaliza `chave`/`access_key`).
 
@@ -16,5 +16,6 @@
 
 ## Notas
 
+- `fetchInvoiceById` envia `id` via query string e trata 404 como "não encontrada".
 - `fetchInvoiceByAmount` envia `valor` via query string e trata 404 como "não encontrada".
 - `data_emissao` é retornada como string (formato YYYY-MM-DD conforme API/DB).

@@ -4,7 +4,7 @@
 
 ## O que faz
 
-- `GET`: por `id` (404 se não existir), por `valor` (404 se não encontrar) ou por período (`ano` obrigatório + `mes` opcional).
+- `GET`: por `id` (404 se não existir), por `valor` (404 se não encontrar) ou por período (`ano` obrigatório + `mes` opcional). A resposta inclui `createdAt` (data de importação).
 - `POST { distribuidora, chave, dataEmissao, valorNota }`: cria e responde `201 { id }`.
 - `DELETE { id }`: exclui e responde `200 { changes }`; demais métodos → `405` (`Allow: GET, POST, DELETE`).
 

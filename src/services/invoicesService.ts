@@ -4,6 +4,7 @@ export interface InvoiceDetails {
   chave: string;
   issueDate: string;
   amount: number;
+  createdAt: string;
 }
 
 function mapInvoice(row: Record<string, unknown>): InvoiceDetails {
@@ -13,6 +14,7 @@ function mapInvoice(row: Record<string, unknown>): InvoiceDetails {
     chave: String(row.chave ?? row.accessKey ?? row.access_key ?? ''),
     issueDate: String(row.issueDate ?? row.issue_date ?? ''),
     amount: Number(row.amount ?? 0),
+    createdAt: String(row.createdAt ?? row.created_at ?? ''),
   };
 }
 
@@ -40,6 +42,18 @@ export const fetchInvoicesByPeriod = async (year: number, month?: number): Promi
   const response = await fetch(`/api/invoices?${params.toString()}`);
   const rows = await parseResponse<Array<Record<string, unknown>>>(response);
   return (Array.isArray(rows) ? rows : []).map(mapInvoice);
+};
+
+export const fetchInvoiceById = async (id: string): Promise<InvoiceDetails | null> => {
+  const params = new URLSearchParams({ id });
+  const response = await fetch(`/api/invoices?${params.toString()}`);
+
+  if (response.status === 404) {
+    return null;
+  }
+
+  const body = await parseResponse<Record<string, unknown>>(response);
+  return mapInvoice(body);
 };
 
 export const fetchInvoiceByAmount = async (amount: number): Promise<InvoiceDetails | null> => {

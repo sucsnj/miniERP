@@ -6,6 +6,7 @@
 
 - Busca as notas com `useQuery` (`staleTime=0`, refetch em mount/focus/reconnect) e soma os valores.
 - Seletores de mês (12) e ano (últimos 5); tabela Emissão/Distribuidora/Valor/Ações.
+- Clique (ou Enter/Espaço) na linha abre o [InvoiceDetailsModal](../../components/payables/InvoiceDetailsModal.md) com os dados da nota e as contas vinculadas.
 - Excluir passa pelo [ConfirmDialog](../common/ConfirmDialog.md) e usa `useDeleteInvoice` (optimistic update, rollback, invalidação granular).
 
 ```ts
@@ -17,7 +18,7 @@ interface MonthNotesProps {
 
 ## Relações
 
-- **Usa:** React Query, `fetchInvoicesByPeriod`/`InvoiceDetails` (`src/services/invoicesService.ts`), `useDeleteInvoice` (`src/hooks/usePayablesMutations.ts`), [ConfirmDialog](../common/ConfirmDialog.md), `formatCurrency` (`src/utils/formatter.tsx`), `formatDateString`/`getCurrentYear` (`src/utils/date.ts`).
+- **Usa:** React Query, `fetchInvoicesByPeriod`/`InvoiceDetails` (`src/services/invoicesService.ts`), `useDeleteInvoice` (`src/hooks/usePayablesMutations.ts`), [ConfirmDialog](../common/ConfirmDialog.md), [InvoiceDetailsModal](../../components/payables/InvoiceDetailsModal.md), `formatCurrency` (`src/utils/formatter.tsx`), `formatDateString`/`getCurrentYear` (`src/utils/date.ts`).
 - **Usado por:** [Summary](./Summary.md).
 
 ## Notas
