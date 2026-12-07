@@ -6,6 +6,7 @@ import { tenantKeys, identityFromUser } from '../../utils/queryKeys';
 import { useDeleteInvoice } from '../../hooks/usePayablesMutations';
 import { formatCurrency } from '../../utils/formatter';
 import { formatDateString, getCurrentYear } from '../../utils/date';
+import { readStoredNumber, writeStoredValue } from '../../utils/storage';
 import ConfirmDialog from '@/components/common/ConfirmDialog';
 import Button from '@/components/common/Button';
 import InvoiceDetailsModal from '@/components/payables/InvoiceDetailsModal';
@@ -41,9 +42,19 @@ const MonthNotes: React.FC<MonthNotesProps> = ({ year: initialYear, month: initi
     });
     const years = availableYears.length > 0 ? availableYears : [getCurrentYear()];
 
-    const [selectedYear, setSelectedYear] = useState<number>(initialYear ?? years[0]);
-    const [selectedMonth, setSelectedMonth] = useState<number>(initialMonth ?? (new Date().getMonth() + 1));
+    const [selectedYear, setSelectedYear] = useState<number>(() => readStoredNumber('monthNotesYear', initialYear ?? getCurrentYear()));
+    const [selectedMonth, setSelectedMonth] = useState<number>(() => readStoredNumber('monthNotesMonth', initialMonth ?? (new Date().getMonth() + 1)));
     const effectiveYear = years.includes(selectedYear) ? selectedYear : years[0];
+
+    const handleYearChange = (value: number) => {
+        setSelectedYear(value);
+        writeStoredValue('monthNotesYear', value);
+    };
+
+    const handleMonthChange = (value: number) => {
+        setSelectedMonth(value);
+        writeStoredValue('monthNotesMonth', value);
+    };
 
     const { data: invoices = [], isLoading } = useQuery<InvoiceDetails[]>({
         queryKey: identity
@@ -101,14 +112,14 @@ const MonthNotes: React.FC<MonthNotesProps> = ({ year: initialYear, month: initi
 
             <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '12px' }}>
                 <div style={{ display: 'inline-grid', gridTemplateColumns: '1fr 1fr', gap: '8px', width: 'fit-content' }}>
-                    <select value={selectedMonth} onChange={(e) => setSelectedMonth(Number(e.target.value))} style={{ padding: '6px', width: '100%' }}>
+                    <select value={selectedMonth} onChange={(e) => handleMonthChange(Number(e.target.value))} style={{ padding: '6px', width: '100%' }}>
                         {months.map((name, index) => (
                             <option key={index} value={index + 1}>
                                 {name}
                             </option>
                         ))}
                     </select>
-                    <select value={effectiveYear} onChange={(e) => setSelectedYear(Number(e.target.value))} style={{ padding: '6px', width: '100%' }}>
+                    <select value={effectiveYear} onChange={(e) => handleYearChange(Number(e.target.value))} style={{ padding: '6px', width: '100%' }}>
                         {years.map((y) => (
                             <option key={y} value={y}>{y}</option>
                         ))}

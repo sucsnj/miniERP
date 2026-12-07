@@ -1,23 +1,24 @@
 # `src/components/summary/MonthlyConsolidation.tsx`
 
-> Tabela de consolidação mensal (pago x pendente).
+> Tabela de consolidação mensal (pago x pendente) com seleção de ano.
 
 ## O que faz
 
-- Renderiza os 12 meses com valor pago e pendente formatados.
-- Usa `capitalize(formatMonthName(mes))` no rótulo do mês.
+- Deriva 12 meses (pago/pendente) a partir das contas recebidas, filtrando pelo ano selecionado.
+- Busca anos disponíveis (`/api/payables/years`) e usa o maior disponível quando a seleção não existe.
+- Persiste o ano selecionado em `localStorage` (`monthlyConsolidationYear`).
 
 ```ts
 interface MonthlyConsolidationProps {
-  months: { month: number; paid: number; pending: number }[];
+  accounts: AccountDetails[];
 }
 ```
 
 ## Relações
 
-- **Usa:** `formatCurrency` (`src/utils/formatter.tsx`), `formatMonthName` (`src/utils/date.ts`), `capitalize` (`src/utils/captalize.tsx`).
+- **Usa:** React Query, `fetchAvailableYears` (`src/services/payablesService.ts`), `formatCurrency`, `formatMonthName`/`getCurrentYear`/`parseDate`, `capitalize`, `readStoredNumber`/`writeStoredValue`.
 - **Usado por:** [Summary](./Summary.md).
 
 ## Notas
 
-- Apresentacional; os dados vêm prontos do [Summary](./Summary.md).
+- A seleção é por componente (não compartilhada com o filtro de ano de "Notas do mês").

@@ -5,7 +5,7 @@
 ## O que faz
 
 - Busca as notas com `useQuery` (`staleTime=0`, refetch em mount/focus/reconnect) e soma os valores.
-- Seletores de mês (12) e ano (últimos 5); tabela Emissão/Distribuidora/Valor/Ações.
+- Seletores de mês (12) e ano disponíveis; mês/ano persistem em `localStorage` (`monthNotesYear`/`monthNotesMonth`). Tabela Emissão/Distribuidora/Valor/Ações.
 - Clique (ou Enter/Espaço) na linha abre o [InvoiceDetailsModal](../../components/payables/InvoiceDetailsModal.md) com os dados da nota e as contas vinculadas.
 - Excluir passa pelo [ConfirmDialog](../common/ConfirmDialog.md) e usa `useDeleteInvoice` (optimistic update, rollback, invalidação granular).
 

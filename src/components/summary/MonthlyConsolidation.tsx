@@ -1,17 +1,19 @@
 import React, { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { formatCurrency } from '../../utils/formatter';
-import { formatMonthName } from '../../utils/date';
+import { formatMonthName, getCurrentYear, parseDate } from '../../utils/date';
 import { capitalize } from '../../utils/captalize';
 import { fetchAvailableYears } from '../../services/payablesService';
 import { LIVE_TENANT_QUERY_OPTIONS } from '../../utils/queryProfiles';
 import styles from '../../styles/monthlyConsolidation.module.css';
 import { AccountDetails } from '../../services/payablesService';
-import { parseDate } from '../../utils/date';
+import { readStoredNumber, writeStoredValue } from '../../utils/storage';
 
 interface MonthlyConsolidationProps {
     accounts: AccountDetails[];
 }
+
+const STORAGE_KEY = 'monthlyConsolidationYear';
 
 const MonthlyConsolidation: React.FC<MonthlyConsolidationProps> = ({ accounts }) => {
     const { data: availableYears = [] } = useQuery<number[]>({
@@ -20,9 +22,14 @@ const MonthlyConsolidation: React.FC<MonthlyConsolidationProps> = ({ accounts })
         ...LIVE_TENANT_QUERY_OPTIONS,
     });
 
-    const years = availableYears.length > 0 ? availableYears : [new Date().getFullYear()];
-    const [selectedYear, setSelectedYear] = useState<number>(years[0]);
+    const years = availableYears.length > 0 ? availableYears : [getCurrentYear()];
+    const [selectedYear, setSelectedYear] = useState<number>(() => readStoredNumber(STORAGE_KEY, getCurrentYear()));
     const effectiveYear = years.includes(selectedYear) ? selectedYear : years[0];
+
+    const handleYearChange = (value: number) => {
+        setSelectedYear(value);
+        writeStoredValue(STORAGE_KEY, value);
+    };
 
     const months = useMemo(() => {
         const filtered = accounts.filter((a) => {
@@ -48,7 +55,7 @@ const MonthlyConsolidation: React.FC<MonthlyConsolidationProps> = ({ accounts })
             <div className={`${styles.summaryCard} ${styles.small}`}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
                     <h3>Consolidação mensal</h3>
-                    <select value={effectiveYear} onChange={(e) => setSelectedYear(Number(e.target.value))} style={{ padding: '4px 8px', fontSize: '0.8rem', width: 'auto' }}>
+                    <select value={effectiveYear} onChange={(e) => handleYearChange(Number(e.target.value))} style={{ padding: '4px 8px', fontSize: '0.8rem', width: 'auto' }}>
                         {years.map((y) => (
                             <option key={y} value={y}>{y}</option>
                         ))}
