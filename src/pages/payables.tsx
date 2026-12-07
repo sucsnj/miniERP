@@ -68,7 +68,11 @@ const Payables: React.FC = () => {
   const [paymentAccount, setPaymentAccount] = useState<AccountDetails | null>(null);
   const [distributorFilter, setDistributorFilter] = useState('');
   const [extraDistributorNames, setExtraDistributorNames] = useState<string[]>([]);
-  const [statusFilter, setStatusFilter] = useState<'Todos' | 'Pendente' | 'Pago'>('Todos');
+  const [statusFilter, setStatusFilter] = useState<'Todos' | 'Pendente' | 'Pago'>(() => {
+    if (typeof window === 'undefined') return 'Todos';
+    const saved = window.localStorage.getItem('filtroStatusContas');
+    return saved === 'Pendente' || saved === 'Pago' || saved === 'Todos' ? saved : 'Todos';
+  });
   const [dueDateFromFilter, setDueDateFromFilter] = useState(() => {
     if (typeof window === 'undefined') return today;
     const saved = window.localStorage.getItem('filtroVencimentoDe');
@@ -102,6 +106,13 @@ const Payables: React.FC = () => {
   const [productImportProducts, setProductImportProducts] = useState<ImportedProduct[] | null>(null);
   const [importDistributorInfo, setImportDistributorInfo] = useState<{ emitterName: string; emitterTaxId: string | null; invoiceTotal: string; invoiceNumber: string } | null>(null);
   const [distributorConfigs, setDistributorConfigs] = useState<DistributorConfig[]>([]);
+
+  const handleStatusFilterChange = (value: 'Todos' | 'Pendente' | 'Pago') => {
+    setStatusFilter(value);
+    if (typeof window !== 'undefined') {
+      writeStoredValue('filtroStatusContas', value);
+    }
+  };
 
   const handleDueDateFromChange = (value: string) => {
     setDueDateFromFilter(value);
@@ -471,7 +482,7 @@ const Payables: React.FC = () => {
           setDistributorFilter={setDistributorFilter}
           distributorOptions={distributorOptions}
             statusFilter={statusFilter}
-            setStatusFilter={setStatusFilter}
+            setStatusFilter={handleStatusFilterChange}
             dueDateFromFilter={dueDateFromFilter}
             setDueDateFromFilter={handleDueDateFromChange}
             dueDateToFilter={dueDateToFilter}
@@ -484,7 +495,7 @@ const Payables: React.FC = () => {
             handleStartPayment={openPaymentModal}
             onClearFilters={() => {
               setDistributorFilter('');
-              setStatusFilter('Todos');
+              handleStatusFilterChange('Todos');
               setDueDateFromFilter(today);
               setDueDateToFilter(today);
 
