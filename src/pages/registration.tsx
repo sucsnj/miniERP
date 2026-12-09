@@ -9,6 +9,7 @@ import {
     BarcodeData,
 } from '../services/productsService';
 import { parseNumber } from '../utils/number';
+import { formatBRLInput, formatBRLNumber } from '../utils/formatter';
 import { validateNumber, validateRequired } from '../utils/validation';
 import BarcodeManager from '@/components/common/BarcodeManager';
 import ItemForm from '@/components/products/ItemForm';
@@ -163,9 +164,9 @@ const RegistrationPage: React.FC = () => {
             categoryId: item.categoryId,
             brandId: item.brandId,
             supplierId: item.supplierId,
-            purchasePrice: String(item.purchasePrice),
+            purchasePrice: formatBRLNumber(item.purchasePrice),
             profitMargin: String(item.profitMargin),
-            salePrice: String(item.salePrice),
+            salePrice: formatBRLNumber(item.salePrice),
         stock: String(item.stock),
             unitMultiplier: String(item.unit_multiplier ?? 1),
             unitOfMeasureId: item.unit_measure_id,
@@ -213,7 +214,7 @@ const RegistrationPage: React.FC = () => {
             isQueryProcessed.current = true;
             const timer = setTimeout(() => {
                 const nameValue = typeof nameParam === 'string' ? nameParam : '';
-                const purchasePriceValue = typeof purchasePrice === 'string' ? purchasePrice : '';
+                const purchasePriceValue = typeof purchasePrice === 'string' ? formatBRLInput(purchasePrice) : '';
                 const stockValue = typeof stockParam === 'string' ? stockParam : '';
                 const unitValue = typeof unitParam === 'string' ? unitParam.trim().toUpperCase() : '';
                 const eanStr = typeof ean === 'string' ? ean.trim() : '';
@@ -229,7 +230,7 @@ const RegistrationPage: React.FC = () => {
 
                 const purchasePriceNumber = parseNumber(purchasePriceValue) || 0;
                 const defaultMargin = 50;
-                const calculatedSalePrice = purchasePriceNumber > 0 ? (purchasePriceNumber * (1 + defaultMargin / 100)).toFixed(2) : '';
+                const calculatedSalePrice = purchasePriceNumber > 0 ? formatBRLNumber(purchasePriceNumber * (1 + defaultMargin / 100)) : '';
 
                 setEditingId(null);
                 setForm({

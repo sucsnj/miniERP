@@ -1,7 +1,8 @@
 import React, { useId } from 'react';
 import styles from '../../styles/payables.module.css';
+import { formatBRLInput } from '../../utils/formatter';
 
-export type AccountInputType = 'text' | 'number' | 'date' | 'textarea';
+export type AccountInputType = 'text' | 'number' | 'date' | 'textarea' | 'currency';
 
 interface AccountFieldProps {
   label: string;
@@ -50,14 +51,14 @@ const AccountField: React.FC<AccountFieldProps> = ({
       id={inputId}
       ref={inputRef as React.RefObject<HTMLInputElement | null>}
       className={styles.accountFieldControl}
-      type={inputType}
-      inputMode={inputType === 'number' ? 'decimal' : undefined}
+      type={inputType === 'currency' ? 'text' : inputType}
+      inputMode={inputType === 'number' ? 'decimal' : inputType === 'currency' ? 'numeric' : undefined}
       step={inputType === 'number' ? '0.01' : undefined}
       min={inputType === 'number' ? '0' : undefined}
       required={required}
       value={value}
-      onChange={(event) => onChange(event.target.value)}
-      placeholder={placeholder}
+      onChange={(event) => onChange(inputType === 'currency' ? formatBRLInput(event.target.value) : event.target.value)}
+      placeholder={placeholder ?? (inputType === 'currency' ? '0,00' : undefined)}
     />
   );
 

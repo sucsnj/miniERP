@@ -9,7 +9,7 @@
 - Em edição, mostra ícone verde de confirmação e ícone branco de cancelamento ao lado do controle.
 - Atalhos: `Enter` confirma e `Esc` cancela (sem fechar o modal, com `stopPropagation`).
 - Na confirmação chama `onSave(draft)` e só sai do modo edição quando a Promise retorna `true`.
-- Suporta `text`, `number`, `date` e `textarea`; o controle recebe foco ao entrar em edição.
+- Suporta `text`, `number`, `date`, `textarea` e `currency` (máscara BRL); o controle recebe foco ao entrar em edição.
 
 ```ts
 interface InlineAccountFieldProps {
@@ -17,7 +17,7 @@ interface InlineAccountFieldProps {
   label: string;
   value: string;
   displayValue?: string;
-  inputType?: 'text' | 'number' | 'date' | 'textarea';
+  inputType?: 'text' | 'number' | 'date' | 'textarea' | 'currency';
   required?: boolean;
   canWrite?: boolean;
   rows?: number;

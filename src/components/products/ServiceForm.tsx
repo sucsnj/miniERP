@@ -3,8 +3,7 @@ import styles from '../../styles/products.module.css';
 import MoreVert from '@mui/icons-material/MoreVert';
 import AddIcon from '@mui/icons-material/Add';
 import Button from '@/components/common/Button';
-import { parseNumber } from '../../utils/number';
-import { formatCurrencyNumber } from '../../utils/formatter';
+import { formatBRLInput } from '../../utils/formatter';
 // CategoryData type not needed directly in this component
 import type { ProductFormData, ProductOptions, ProductActions } from './ProductForm';
 
@@ -113,18 +112,12 @@ const ServiceForm: React.FC<ServiceFormProps> = ({
           <input
             id="form-preco-venda"
             type="text"
-            inputMode="decimal"
+            inputMode="numeric"
             className={styles.inputField}
             placeholder="0,00"
             value={form.salePrice}
             onChange={(e) => {
-              const salePrice = e.target.value;
-              const salePriceValue = parseNumber(salePrice);
-              if (!Number.isNaN(salePriceValue) && salePriceValue >= 0) {
-                setForm(prev => ({ ...prev, salePrice: String(formatCurrencyNumber(salePriceValue, 2)) }));
-                return;
-              }
-              setForm(prev => ({ ...prev, salePrice }));
+              setForm(prev => ({ ...prev, salePrice: formatBRLInput(e.target.value) }));
             }}
           />
         </div>

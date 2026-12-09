@@ -5,7 +5,7 @@
 ## O que faz
 
 - Campos: Nome, Descrição, Categoria (com "+" e "⋮"), Preço Venda, Duração (min), Código Interno e Referência.
-- Preço formatado no `onChange` (`parseNumber`/`formatCurrencyNumber`); Código Interno `disabled` em edição.
+- "Preço Venda" usa máscara monetária BRL (ISO 4217, pt-BR, 2 casas) durante a digitação; Código Interno `disabled` em edição.
 
 ```ts
 interface ServiceFormProps {
@@ -19,7 +19,7 @@ interface ServiceFormProps {
 
 ## Relações
 
-- **Usa:** tipos de [ProductForm](./ProductForm.md), `number.ts`, `formatter.tsx`, `products.module.css`.
+- **Usa:** tipos de [ProductForm](./ProductForm.md), `formatter.tsx` (`formatBRLInput`), `products.module.css`.
 - **Usado por:** [ItemForm](./ItemForm.md) quando `form.type === 'SERVICO'`.
 
 ## Notas

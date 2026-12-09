@@ -6,7 +6,7 @@
 
 - Renderiza rótulo e valor em linha (`label` à esquerda, controle/dado à direita), no mesmo padrão visual dos detalhes da conta.
 - Em modo não editável, renderiza um botão valor para ativar edição na linha pai; com `canWrite={false}`, apresenta o valor como somente leitura.
-- Suporta `text`, `number`, `date` e `textarea` em modo editável.
+- Suporta `text`, `number`, `date`, `textarea` e `currency` (máscara BRL) em modo editável.
 
 ```ts
 interface AccountFieldProps {
@@ -17,7 +17,7 @@ interface AccountFieldProps {
   canWrite?: boolean;
   onChange: (value: string) => void;
   onActivate?: () => void;
-  inputType?: 'text' | 'number' | 'date' | 'textarea';
+  inputType?: 'text' | 'number' | 'date' | 'textarea' | 'currency';
   required?: boolean;
 }
 ```

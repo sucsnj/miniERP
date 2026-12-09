@@ -90,7 +90,7 @@ const PayablesAccountModal: React.FC<PayablesAccountModalProps> = ({
     >
       <Form id={formId} onSubmit={onSubmit} className={styles.accountFormFields}>
         <AccountField label="Distribuidora" value={distributor} editable required inputRef={distributorInputRef} onChange={setDistributor} />
-        <AccountField label="Valor" value={amount} editable required inputType="number" inputRef={amountInputRef} onChange={setAmount} />
+        <AccountField label="Valor" value={amount} editable required inputType="currency" inputRef={amountInputRef} onChange={setAmount} />
         <AccountField label="Vencimento" value={dueDate} editable required inputType="date" inputRef={dataInputRef} onChange={setDueDate} />
         <AccountField label="Documento" value={document} editable required inputRef={documentInputRef} onChange={setDocument} />
         <AccountField label="Banco / Observações" value={bankNotes} editable inputType="textarea" rows={4} onChange={setBankNotes} />

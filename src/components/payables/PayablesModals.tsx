@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import styles from '../../styles/payables.module.css';
 import type { AccountDetails } from '../../services/payablesService';
-import { formatCurrency } from '../../utils/formatter';
+import { formatBRLNumber, formatCurrency } from '../../utils/formatter';
 import { formatDateString } from '../../utils/date';
 import AppModalShell from '@/components/common/AppModalShell';
 import Button from '@/components/common/Button';
@@ -78,7 +78,7 @@ const PayablesModals: React.FC<PayablesModalsProps> = ({
             </div>
           ) : null}
           <InlineAccountField fieldId="supplierName" label="Distribuidora" value={selectedAccount.supplierName} canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('supplierName')} required />
-          <InlineAccountField fieldId="amount" label="Valor" value={selectedAccount.amount.toFixed(2)} displayValue={`R$ ${formatCurrency(selectedAccount.amount, 2)}`} inputType="number" canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('amount')} required />
+          <InlineAccountField fieldId="amount" label="Valor" value={formatBRLNumber(selectedAccount.amount)} displayValue={`R$ ${formatCurrency(selectedAccount.amount, 2)}`} inputType="currency" canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('amount')} required />
           <InlineAccountField fieldId="dueDate" label="Vencimento" value={selectedAccount.dueDate} displayValue={formatDateString(selectedAccount.dueDate, 'DD/MM/YYYY')} inputType="date" canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('dueDate')} required />
           <InlineAccountField fieldId="document" label="Documento" value={selectedAccount.document} canWrite={canEdit} activeFieldId={activeFieldId} onActiveFieldChange={setActiveFieldId} onSave={updateField('document')} required />
           {canEdit && selectedAccount.status === 'Pago' ? (

@@ -18,6 +18,7 @@
 
 ## Notas
 
+- Campos de compra/venda usam máscara monetária BRL (ISO 4217, pt-BR, 2 casas) durante a digitação.
 - Cadastro rápido via XML: `preco_venda = preco_compra * 1,5` (margem 50%).
 - Ajuste de estoque no formulário não persiste de imediato: soma no campo e exige "Salvar Alterações".
 - Cancelar em modo de edição limpa o formulário e retorna para `/products`.

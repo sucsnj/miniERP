@@ -4,7 +4,7 @@
 
 ## O que faz
 
-- Campos renderizados em linha, com o nome do campo à esquerda e o input à direita (`AccountField`).
+- Campos renderizados em linha, com o nome do campo à esquerda e o input à direita (`AccountField`); "Valor" usa máscara monetária BRL (ISO 4217, pt-BR).
 - Rodapé fixo: "Limpar Campos", Cancelar e "Registrar Conta" (submit ligado ao formulário por `useId`/`form={formId}`).
 - Auto-foca Distribuidora ao abrir; sempre cria uma nova conta (edição é inline nos detalhes).
 

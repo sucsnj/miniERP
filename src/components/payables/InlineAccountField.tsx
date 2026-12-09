@@ -3,8 +3,9 @@ import styles from '../../styles/payables.module.css';
 import Button from '@/components/common/Button';
 import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
+import { formatBRLInput } from '../../utils/formatter';
 
-export type AccountInlineFieldType = 'text' | 'number' | 'date' | 'textarea';
+export type AccountInlineFieldType = 'text' | 'number' | 'date' | 'textarea' | 'currency';
 
 interface InlineAccountFieldProps {
   fieldId: string;
@@ -98,16 +99,16 @@ const InlineAccountField: React.FC<InlineAccountFieldProps> = ({
     <input
       ref={inputRef as React.RefObject<HTMLInputElement | null>}
       className={styles.accountInlineControl}
-      type={inputType}
-      inputMode={inputType === 'number' ? 'decimal' : undefined}
+      type={inputType === 'currency' ? 'text' : inputType}
+      inputMode={inputType === 'number' ? 'decimal' : inputType === 'currency' ? 'numeric' : undefined}
       step={inputType === 'number' ? '0.01' : undefined}
       min={inputType === 'number' ? '0' : undefined}
       required={required}
       value={draft}
       disabled={saving}
-      onChange={(event) => setDraft(event.target.value)}
+      onChange={(event) => setDraft(inputType === 'currency' ? formatBRLInput(event.target.value) : event.target.value)}
       onKeyDown={handleKeyDown}
-      placeholder={placeholder}
+      placeholder={placeholder ?? (inputType === 'currency' ? '0,00' : undefined)}
       aria-label={label}
     />
   );

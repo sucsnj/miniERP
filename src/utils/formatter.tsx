@@ -11,3 +11,14 @@ export const formatCurrencyNumber = (value: number, decimals: number = 0): numbe
   const factor = Math.pow(10, decimals);
   return Math.round(value * factor) / factor;
 };
+
+export const formatBRLInput = (value: string): string => {
+  const digits = value.replace(/\D/g, '');
+  if (!digits) return '';
+  return formatCurrency(Number(digits) / 100, 2);
+};
+
+export const formatBRLNumber = (value: number): string => {
+  if (!Number.isFinite(value)) return '';
+  return formatCurrency(value, 2);
+};

@@ -1,6 +1,7 @@
 import styles from '../../styles/products.module.css';
 import Button from '@/components/common/Button';
 import { parseNumber } from '../../utils/number';
+import { formatBRLInput } from '../../utils/formatter';
 import { calculateMargin, calculateSalePrice } from '../../utils/productPrice';
 import type { ProductFormData, ProductActions } from './ProductForm';
 
@@ -28,19 +29,19 @@ const ProductPriceSection: React.FC<ProductPriceSectionProps> = ({
                     <input
                         id="form-preco-compra"
                         type="text"
-                        inputMode="decimal"
+                        inputMode="numeric"
                         className={styles.inputField}
                         placeholder="0,00"
                         value={form.purchasePrice}
                         onChange={(e) => {
-                            const purchasePrice = e.target.value;
+                            const purchasePrice = formatBRLInput(e.target.value);
                             const purchaseValue = parseNumber(purchasePrice);
                             const saleValue = parseNumber(form.salePrice);
                             const marginValue = parseNumber(form.profitMargin);
 
                             if (!Number.isNaN(purchaseValue) && purchaseValue >= 0 && !Number.isNaN(marginValue)) {
-                                const newSalePrice = calculateSalePrice(purchaseValue, marginValue);
-                                setForm(prev => ({ ...prev, purchasePrice, salePrice: String(newSalePrice) }));
+                                const newSalePrice = formatBRLInput((calculateSalePrice(purchaseValue, marginValue) * 100).toFixed(0));
+                                setForm(prev => ({ ...prev, purchasePrice, salePrice: newSalePrice }));
                                 return;
                             }
 
@@ -72,8 +73,8 @@ const ProductPriceSection: React.FC<ProductPriceSectionProps> = ({
                             const marginValue = parseNumber(profitMargin);
 
                             if (!Number.isNaN(purchaseValue) && purchaseValue >= 0 && !Number.isNaN(marginValue)) {
-                                const newSalePrice = calculateSalePrice(purchaseValue, marginValue);
-                                setForm(prev => ({ ...prev, profitMargin, salePrice: String(newSalePrice) }));
+                                const newSalePrice = formatBRLInput((calculateSalePrice(purchaseValue, marginValue) * 100).toFixed(0));
+                                setForm(prev => ({ ...prev, profitMargin, salePrice: newSalePrice }));
                                 return;
                             }
 
@@ -89,12 +90,12 @@ const ProductPriceSection: React.FC<ProductPriceSectionProps> = ({
                     <input
                         id="form-preco-venda"
                         type="text"
-                        inputMode="decimal"
+                        inputMode="numeric"
                         className={styles.inputField}
                         placeholder="0,00"
                         value={form.salePrice}
                         onChange={(e) => {
-                            const salePrice = e.target.value;
+                            const salePrice = formatBRLInput(e.target.value);
                             const purchaseValue = parseNumber(form.purchasePrice);
                             const saleValue = parseNumber(salePrice);
 
