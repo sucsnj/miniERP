@@ -214,7 +214,19 @@ const RegistrationPage: React.FC = () => {
             isQueryProcessed.current = true;
             const timer = setTimeout(() => {
                 const nameValue = typeof nameParam === 'string' ? nameParam : '';
-                const purchasePriceValue = typeof purchasePrice === 'string' ? formatBRLInput(purchasePrice) : '';
+                const purchasePriceRaw = typeof purchasePrice === 'string' ? purchasePrice.trim() : '';
+                let purchasePriceValue = '';
+                if (purchasePriceRaw) {
+                    if (purchasePriceRaw.includes(',')) {
+                        const parsed = parseNumber(purchasePriceRaw);
+                        purchasePriceValue = Number.isFinite(parsed) ? formatBRLNumber(parsed) : '';
+                    } else if (/^-?\d+(\.\d+)?$/.test(purchasePriceRaw)) {
+                        const parsed = Number(purchasePriceRaw);
+                        purchasePriceValue = Number.isFinite(parsed) ? formatBRLNumber(parsed) : '';
+                    } else {
+                        purchasePriceValue = formatBRLInput(purchasePriceRaw);
+                    }
+                }
                 const stockValue = typeof stockParam === 'string' ? stockParam : '';
                 const unitValue = typeof unitParam === 'string' ? unitParam.trim().toUpperCase() : '';
                 const eanStr = typeof ean === 'string' ? ean.trim() : '';

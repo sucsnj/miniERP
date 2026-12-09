@@ -12,7 +12,14 @@ import {
   listSuppliers,
   listUnitsOfMeasure,
 } from '../../../database/productsRepository';
-import { parseNumber } from '../../../utils/number';
+function parseXmlNumber(value: unknown): number {
+  if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
+  if (typeof value !== 'string') return 0;
+  const normalized = value.trim().replace(',', '.');
+  if (!/^-?\d+(\.\d+)?$/.test(normalized)) return 0;
+  const parsed = Number(normalized);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
 import { parseStringPromise } from 'xml2js';
 import { requireAdminApi } from '../../../utils/serverAuth';
 
@@ -71,8 +78,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         const cProd = productXml.cProd?.[0] ? String(productXml.cProd[0]).trim() : '';
         const ean = productXml.cEAN && productXml.cEAN[0] !== 'SEM GTIN' ? String(productXml.cEAN[0]).trim() : '';
         const description = productXml.xProd?.[0] ? String(productXml.xProd[0]).trim() : '';
-        const quantity = parseNumber(productXml.qCom[0]);
-        const unitValue = parseNumber(productXml.vUnCom[0]);
+        const quantity = parseXmlNumber(productXml.qCom[0]);
+        const unitValue = parseXmlNumber(productXml.vUnCom[0]);
         const unitOfMeasure = productXml.uCom?.[0] ? String(productXml.uCom[0]).trim() : '';
 
         let existingItem: ExistingItem | null = null;
