@@ -4,6 +4,12 @@ Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento em [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [1.1.3] - 2026-12-16
+
+### Corrigido
+
+- `/payables` · Detalhes da nota: abertura mais rápida; o modal não refaz mais `GET /api/payables` (tabela inteira de contas + todas as notas) a cada abertura, reutilizando as contas já carregadas pela página.
+
 ## [1.1.2] - 2026-12-16
 
 ### Corrigido

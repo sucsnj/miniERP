@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import AppModalShell from '@/components/common/AppModalShell';
 import { Skeleton } from '@/components/common/Skeleton';
 import { fetchInvoiceById, type InvoiceDetails } from '../../services/invoicesService';
-import { fetchAccounts, type AccountDetails } from '../../services/payablesService';
+import type { AccountDetails } from '../../services/payablesService';
 import { invoiceNumberFromAccessKey, isPayableFromInvoice } from '../../utils/payables';
 import { identityFromUser, tenantQueryKey } from '../../utils/queryKeys';
 import { useAuth } from '../../contexts/AuthContext';
@@ -15,10 +15,11 @@ import styles from '../../styles/payables.module.css';
 
 interface InvoiceDetailsModalProps {
   invoiceId: string | null;
+  accounts: AccountDetails[];
   onClose: () => void;
 }
 
-const InvoiceDetailsModal: React.FC<InvoiceDetailsModalProps> = ({ invoiceId, onClose }) => {
+const InvoiceDetailsModal: React.FC<InvoiceDetailsModalProps> = ({ invoiceId, accounts, onClose }) => {
   const { user } = useAuth();
   const identity = user ? identityFromUser(user) : null;
   const isOpen = Boolean(invoiceId);
@@ -32,23 +33,14 @@ const InvoiceDetailsModal: React.FC<InvoiceDetailsModalProps> = ({ invoiceId, on
     ...LIVE_TENANT_QUERY_OPTIONS,
   });
 
-  const accountsQuery = useQuery<AccountDetails[]>({
-    queryKey: identity
-      ? tenantQueryKey(identity, 'payables', 'all')
-      : ['payables', 'disabled', 'all'],
-    enabled: isOpen && Boolean(identity),
-    queryFn: () => fetchAccounts(),
-    ...LIVE_TENANT_QUERY_OPTIONS,
-  });
-
   const invoice = invoiceQuery.data ?? null;
   const linkedAccounts = invoice
-    ? (accountsQuery.data ?? [])
+    ? accounts
         .filter((account) => isPayableFromInvoice(account, invoice))
         .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
     : [];
 
-  const isLoading = isOpen && (invoiceQuery.isLoading || accountsQuery.isLoading);
+  const isLoading = isOpen && invoiceQuery.isLoading;
   const isEmpty = !isLoading && !invoice;
 
   return (

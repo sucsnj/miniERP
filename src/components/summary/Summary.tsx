@@ -120,7 +120,7 @@ const Summary: React.FC<SummaryProps> = ({ accountsYear, year, month, setYear, s
                 <MonthlyConsolidation accounts={accountsYear} />
 
                 {/* #Notas do Mês */}
-                <MonthNotes year={year} month={month} setYear={setYear} setMonth={setMonth} />
+                <MonthNotes year={year} month={month} setYear={setYear} setMonth={setMonth} accounts={accountsYear} />
 
             </Panel>
 </div>

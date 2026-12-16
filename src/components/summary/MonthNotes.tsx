@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react';
 import { fetchInvoicesByPeriod, type InvoiceDetails } from '../../services/invoicesService';
-import { fetchAvailableYears } from '../../services/payablesService';
+import { fetchAvailableYears, type AccountDetails } from '../../services/payablesService';
 import { tenantKeys, identityFromUser } from '../../utils/queryKeys';
 import { useDeleteInvoice } from '../../hooks/usePayablesMutations';
 import { formatCurrency } from '../../utils/formatter';
@@ -26,9 +26,10 @@ interface MonthNotesProps {
     month: number;
     setYear: (year: number) => void;
     setMonth: (month: number) => void;
+    accounts: AccountDetails[];
 }
 
-const MonthNotes: React.FC<MonthNotesProps> = ({ year: initialYear, month: initialMonth }) => {
+const MonthNotes: React.FC<MonthNotesProps> = ({ year: initialYear, month: initialMonth, accounts }) => {
     const { user } = useAuth();
     const isAdmin = user?.role === 'admin';
     const deleteInvoiceMutation = useDeleteInvoice();
@@ -213,6 +214,7 @@ const MonthNotes: React.FC<MonthNotesProps> = ({ year: initialYear, month: initi
 
             <InvoiceDetailsModal
                 invoiceId={detailsInvoiceId}
+                accounts={accounts}
                 onClose={() => setDetailsInvoiceId(null)}
             />
 
