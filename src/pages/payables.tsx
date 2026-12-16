@@ -475,6 +475,7 @@ const Payables: React.FC = () => {
   return (
     <PageShell className={styles.contasPage}>
       <main className={styles.contasGrid}>
+        <div className={styles.contasColumn}>
         <PayablesHeader/>
         <section className={`${styles.contasPanel} ${styles.detailPanel}`}>
           <PayablesFilterPanel
@@ -525,11 +526,14 @@ const Payables: React.FC = () => {
           />
         </section>
 
-        {/* #Agenda */}
-          <Agenda accountsMonth={accountsYear} accountsYear={accountsYear} />
-
         {/* #Resumo */}
         <Summary accountsYear={accountsYear} year={year} month={month} setYear={setYear} setMonth={setMonth} />
+        </div>
+
+        {/* #Agenda */}
+        <div className={styles.contasColumn}>
+          <Agenda accountsMonth={accountsYear} accountsYear={accountsYear} />
+        </div>
 
       </main>
 

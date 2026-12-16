@@ -6,7 +6,7 @@ Atualizado em: **12/03/2026**
 
 ## Resumo executivo
 
-Sistema de gestão de vendas (Next.js 16 + React 19 + TypeScript + MUI + React Query). Persistência 100% Supabase; SQLite/better-sqlite3/backups removidos. OCR de boletos reabilitado localmente (PDF/imagem, linha digitável). Offline/PWA planejado para depois. Versionamento SemVer ativo (`1.1.1`, `CHANGELOG.md`, `APP_VERSION` exibida em `/settings`).
+Sistema de gestão de vendas (Next.js 16 + React 19 + TypeScript + MUI + React Query). Persistência 100% Supabase; SQLite/better-sqlite3/backups removidos. OCR de boletos reabilitado localmente (PDF/imagem, linha digitável). Offline/PWA planejado para depois. Versionamento SemVer ativo (`1.1.2`, `CHANGELOG.md`, `APP_VERSION` exibida em `/settings`).
 
 ## Estado atual
 

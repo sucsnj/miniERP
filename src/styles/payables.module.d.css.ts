@@ -23,6 +23,7 @@ declare const styles: {
   readonly "clickableRow": string;
   readonly "compactTable": string;
   readonly "contasActions": string;
+  readonly "contasColumn": string;
   readonly "contasFilterPanel": string;
   readonly "contasGrid": string;
   readonly "contasHeader": string;

@@ -89,6 +89,13 @@
   align-items: start;
 }
 
+.contasColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
 .filterBar {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

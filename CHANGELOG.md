@@ -4,6 +4,12 @@ Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento em [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [1.1.2] - 2026-12-16
+
+### Corrigido
+
+- `/payables` · Layout: o crescimento do card "Leitura de Contas" não empurra mais o card "Resumo geral"; a Agenda e o conteúdo principal ficam em colunas independentes.
+
 ## [1.1.1] - 2026-12-16
 
 ### Alterado
