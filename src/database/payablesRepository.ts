@@ -42,6 +42,7 @@ export interface Payable {
   bankNotes: string | null;
   paymentSource: string;
   paidAt: string | null;
+  invoiceId: string | null;
   createdAt: string;
   updatedAt?: string;
 }
@@ -67,6 +68,7 @@ function mapPayableRow(row: unknown): Payable {
     bankNotes: toStringOrNull(r.bank_notes),
     paymentSource: String(r.payment_source ?? ''),
     paidAt: toStringOrNull(r.paid_at),
+    invoiceId: toStringOrNull(r.invoice_id),
     createdAt: String(r.created_at ?? ''),
     updatedAt: toStringOrNull(r.updated_at) ?? undefined,
   };
@@ -141,23 +143,14 @@ export async function listAllPayables(ctx: AuthContext): Promise<Payable[]> {
 }
 
 export async function listPayablesByInvoice(invoiceId: string, ctx: AuthContext): Promise<Payable[]> {
-  const invoice = await getInvoiceById(invoiceId, ctx);
-  if (!invoice) return [];
-
-  const prefix = invoiceNumberFromAccessKey(invoice.accessKey);
-  if (!prefix) return [];
-
   const { data, error } = await sb()
     .from('payables')
     .select('*')
     .eq('company_id', ctx.companyId)
-    .like('document', `${prefix}%`)
+    .eq('invoice_id', invoiceId)
     .order('due_date', { ascending: true });
   if (error) throw error;
-
-  return asArray(data)
-    .map(mapPayableRow)
-    .filter((payable) => /^[1-9]\d*$/.test(payable.document.trim().slice(prefix.length)));
+  return asArray(data).map(mapPayableRow);
 }
 
 export async function getPayableById(id: string, ctx: AuthContext): Promise<Payable | null> {
@@ -172,6 +165,7 @@ export async function createPayable(input: {
   dueDate: string;
   document: string;
   bankNotes?: string | null;
+  invoiceId?: string | null;
 }, ctx: AuthContext): Promise<string> {
   const { data, error } = await sb()
     .from('payables')
@@ -182,6 +176,7 @@ export async function createPayable(input: {
       due_date: input.dueDate,
       document: input.document,
       bank_notes: input.bankNotes ?? null,
+      invoice_id: input.invoiceId ?? null,
     })
     .select('id')
     .single();
@@ -344,17 +339,25 @@ export async function listAvailableYears(ctx: AuthContext): Promise<number[]> {
   return Array.from(years).sort((a, b) => b - a);
 }
 
-export async function deletePayablesByInvoiceNote(invoice: { supplierName: string; accessKey: string }, ctx: AuthContext): Promise<void> {
-  const invoiceNumber = invoiceNumberFromAccessKey(invoice.accessKey);
-  if (!invoiceNumber) return;
-  const prefix = invoiceNumber;
+export async function deletePayablesByInvoiceNote(invoice: { id: string; supplierName: string; accessKey: string }, ctx: AuthContext): Promise<void> {
   const { error } = await sb()
     .from('payables')
     .delete()
     .eq('company_id', ctx.companyId)
-    .eq('supplier_name', invoice.supplierName)
-    .like('document', `${prefix}%`);
+    .eq('invoice_id', invoice.id);
   if (error) throw error;
+
+  // Contas legadas ainda sem vínculo explícito: mantém a limpeza por prefixo.
+  const prefix = invoiceNumberFromAccessKey(invoice.accessKey);
+  if (!prefix) return;
+  const { error: legacyError } = await sb()
+    .from('payables')
+    .delete()
+    .eq('company_id', ctx.companyId)
+    .eq('supplier_name', invoice.supplierName)
+    .is('invoice_id', null)
+    .like('document', `${prefix}%`);
+  if (legacyError) throw legacyError;
 }
 
 export async function getInvoiceSumByYear(year: number, ctx: AuthContext, timezone?: string): Promise<number> {

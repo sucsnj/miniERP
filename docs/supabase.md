@@ -25,6 +25,8 @@
 5.14. Para reforço de sessões (rolling 14 dias, limite absoluto 30 dias e rotação de hash com grace period), aplique `supabase/migrations/0028-add-session-rotation.sql`; adiciona `previous_token_hash`, `previous_token_expires_at` e `last_rotated_at` em `sessions`.
 5.15. Para distribuição de distribuidoras por empresa, aplique `supabase/migrations/0030-add-company-settings-distributors.sql`; adiciona `company_settings.distributor_config` (JSONB array).
 5.16. Para registrar local de pagamento em pagamentos de contas, aplique `supabase/migrations/0035-payable-payment-sources.sql`; adiciona `payables.payment_source`, a lista compartilhada `company_settings.payment_source_options` e a RPC atômica `pay_payable_with_source`.
+5.17. Para índice de busca por prefixo de documento em contas (fallback legado de exclusão por nota), aplique `supabase/migrations/0036-payables-document-index.sql`.
+5.18. Para vínculo explícito conta → nota fiscal, aplique `supabase/migrations/0037-payables-invoice-id.sql`; adiciona `payables.invoice_id` (FK para `invoices`, `on delete set null`), o índice `payables_company_id_invoice_id_idx` e faz backfill das contas existentes pelo prefixo mais longo do documento.
 6. Confira em **Database → Functions** as RPCs listadas abaixo.
 
 ## Variáveis de ambiente

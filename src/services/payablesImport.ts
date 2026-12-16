@@ -145,6 +145,24 @@ export const processPayablesXml = async (
   const allAccounts = await listAllPayables(ctx);
   const existingAccounts = new Set(allAccounts.map((account) => `${account.supplierName}::${account.document}`));
 
+  // Garante a nota antes das contas para gravar o vínculo explícito (invoice_id).
+  const allInvoices = await listAllInvoices(ctx);
+  let invoiceId = allInvoices.find((invoice) => invoice.accessKey === accessKey)?.id ?? null;
+  let invoiceInserted = false;
+
+  if (!invoiceId) {
+    const invoiceAmount = parseCurrency(String(invoiceTotal)) ?? parseNumber(String(invoiceTotal));
+    try {
+      invoiceId = await createInvoice({ supplierName: distributor.name, accessKey, issueDate, amount: invoiceAmount }, ctx);
+      invoiceInserted = true;
+    } catch (error) {
+      const code = typeof error === 'object' && error !== null && 'code' in error ? String((error as { code?: unknown }).code) : '';
+      if (code !== '23505') throw error;
+      // Nota já existia (mesma empresa ou corrida): reutiliza o registro existente.
+      invoiceId = (await listAllInvoices(ctx)).find((invoice) => invoice.accessKey === accessKey)?.id ?? null;
+    }
+  }
+
   const records: PayablesImportResult['registros'] = [];
 
   for (let i = 0; i < duplicates.length; i++) {
@@ -158,7 +176,7 @@ export const processPayablesXml = async (
     }
 
     const dueDate = validatedDueDate ? validatedDueDate.toISOString().split('T')[0] : duplicates[i].dVenc[0];
-    await createPayable({ supplierName: adjusted.distributor, amount: adjusted.amount, dueDate, document: documentNumber }, ctx);
+    await createPayable({ supplierName: adjusted.distributor, amount: adjusted.amount, dueDate, document: documentNumber, invoiceId }, ctx);
     existingAccounts.add(`${adjusted.distributor}::${documentNumber}`);
 
     records.push({
@@ -167,26 +185,6 @@ export const processPayablesXml = async (
       dueDate,
       document: documentNumber,
     });
-  }
-
-  let invoiceInserted = false;
-  const allInvoices = await listAllInvoices(ctx);
-  const existingInvoice = allInvoices.find((invoice) => invoice.accessKey === accessKey);
-
-  if (existingInvoice) {
-    if (records.length > 0) {
-      return { sucesso: true, registros: records } as const;
-    }
-    return { error: 'Nota e duplicata(s) já existentes' as const };
-  }
-
-  try {
-    await createInvoice({ supplierName: distributor.name, accessKey, issueDate, amount: parseCurrency(String(invoiceTotal)) ?? parseNumber(String(invoiceTotal)) }, ctx);
-    invoiceInserted = true;
-  } catch (error) {
-    const code = typeof error === 'object' && error !== null && 'code' in error ? String((error as { code?: unknown }).code) : '';
-    if (code !== '23505') throw error;
-    // Nota já existia (mesma empresa ou corrida): não é erro fatal.
   }
 
   if (invoiceInserted || records.length > 0) {

@@ -4,6 +4,18 @@ Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento em [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [1.3.0] - 2026-12-16
+
+### Adicionado
+
+- Vínculo explícito conta → nota fiscal: coluna `payables.invoice_id` com índice `payables_company_id_invoice_id_idx` e backfill dos registros existentes (migration `0037`).
+- A importação de XML cria/reutiliza a nota antes das contas e grava `invoice_id` em cada conta.
+
+### Alterado
+
+- `GET /api/payables/by-invoice` lista contas por `invoice_id`, eliminando a ambiguidade quando um número de nota é prefixo de outro (ex.: notas `1` e `12`).
+- Exclusão de nota com `deleteAccounts` remove as contas por `invoice_id`, mantendo fallback por prefixo apenas para contas legadas sem vínculo.
+
 ## [1.2.1] - 2026-12-16
 
 ### Corrigido
