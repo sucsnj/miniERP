@@ -1,4 +1,4 @@
-import { listAllPayables, createPayable, listAllInvoices, createInvoice } from '../database/payablesRepository';
+import { listAllPayables, createPayable, listAllInvoices, createInvoice, linkPayableToInvoice, type Payable } from '../database/payablesRepository';
 import { parseCurrency, parseNumber } from '../utils/number';
 import { toDate } from '../utils/date';
 import { parseStringPromise } from 'xml2js';
@@ -143,7 +143,9 @@ export const processPayablesXml = async (
 
   const documentBase = normalizeDocument(invoiceNumber);
   const allAccounts = await listAllPayables(ctx);
-  const existingAccounts = new Set(allAccounts.map((account) => `${account.supplierName}::${account.document}`));
+  const existingAccounts = new Map<string, Payable>(
+    allAccounts.map((account) => [`${account.supplierName}::${account.document}`, account]),
+  );
 
   // Garante a nota antes das contas para gravar o vínculo explícito (invoice_id).
   const allInvoices = await listAllInvoices(ctx);
@@ -171,13 +173,31 @@ export const processPayablesXml = async (
     const adjusted = applyDistributorRules(distributor, validatedAmount);
     const documentNumber = `${documentBase}${i + 1}`;
 
-    if (existingAccounts.has(`${adjusted.distributor}::${documentNumber}`)) {
+    const accountKey = `${adjusted.distributor}::${documentNumber}`;
+    const existingAccount = existingAccounts.get(accountKey);
+    if (existingAccount) {
+      if (invoiceId && !existingAccount.invoiceId) {
+        await linkPayableToInvoice(existingAccount.id, invoiceId, ctx);
+        existingAccount.invoiceId = invoiceId;
+      }
       continue;
     }
 
     const dueDate = validatedDueDate ? validatedDueDate.toISOString().split('T')[0] : duplicates[i].dVenc[0];
-    await createPayable({ supplierName: adjusted.distributor, amount: adjusted.amount, dueDate, document: documentNumber, invoiceId }, ctx);
-    existingAccounts.add(`${adjusted.distributor}::${documentNumber}`);
+    const createdId = await createPayable({ supplierName: adjusted.distributor, amount: adjusted.amount, dueDate, document: documentNumber, invoiceId }, ctx);
+    existingAccounts.set(accountKey, {
+      id: createdId,
+      supplierName: adjusted.distributor,
+      amount: adjusted.amount,
+      dueDate,
+      document: documentNumber,
+      status: 'PENDING',
+      bankNotes: null,
+      paymentSource: '',
+      paidAt: null,
+      invoiceId,
+      createdAt: '',
+    });
 
     records.push({
       supplierName: adjusted.distributor,

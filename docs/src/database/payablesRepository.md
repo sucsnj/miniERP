@@ -8,10 +8,11 @@
 - Lista, cria, atualiza, exclui e paga/cancela contas a pagar (`payables`), com filtro por período.
 - Registra `payment_source` na conta; `pay_payable_with_source` atualiza pagamento e lista de opções da empresa atomicamente. `updatePayable` também grava `payment_source` quando o campo é informado (edição inline de contas pagas).
 - Lista, cria e exclui notas fiscais (`invoices`), busca por valor, soma por ano e filtro por período; `access_key` é único por empresa.
-- `getInvoiceIssueDateForPayable` resolve a `issue_date` da nota de uma conta comparando o prefixo de `document` (número, via `invoiceNumberFromAccessKey` de `src/utils/payables.ts`) + sufixo de sequência, priorizando o maior prefixo e a distribuidora correspondente.
+- `getInvoiceIssueDateForPayable` resolve a `issue_date` da nota de uma conta usando o vínculo `invoiceId` quando presente; sem vínculo, infere pelo prefixo de `document` (número, via `invoiceNumberFromAccessKey` de `src/utils/payables.ts`) + sufixo de sequência, priorizando o maior prefixo e a distribuidora correspondente.
 - `listPayablesByInvoice(invoiceId, ctx)` lista as contas da empresa com `invoice_id = invoiceId` (vínculo explícito, migration 0037).
 - `createPayable` aceita `invoiceId` opcional e grava `invoice_id`.
-- `deletePayablesByInvoiceNote(invoice, ctx)` exclui as contas da empresa com `invoice_id = invoice.id` e, para contas legadas sem vínculo, mantém fallback por `supplier_name` + prefixo de `document`.
+- `deletePayablesByInvoiceNote(invoiceId, ctx)` exclui somente as contas da empresa com `invoice_id = invoiceId` (sem fallback por prefixo, evitando apagar contas de outra nota).
+- `linkPayableToInvoice(payableId, invoiceId, ctx)` vincula uma conta ainda sem `invoice_id` à nota indicada (usado ao reimportar XML cuja nota foi recriada).
 - Gerencia histórico de busca de medicamentos: buscar, salvar (upsert + poda para 25), listar recentes e limpar.
 - A partir da ADR 0013 Fase 3, as funções recebem `AuthContext` e filtram/escrevem por `company_id`.
 

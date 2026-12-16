@@ -18,5 +18,5 @@
 - Requer sessão autenticada (`requireApiAuth`); não exige admin.
 - Isolado por empresa via `company_id` do `AuthContext` (nota e contas), sem revelar dados de outro tenant.
 - Evita baixar a tabela inteira de contas para montar os detalhes da nota.
-- A consulta usa o índice `payables_company_id_invoice_id_idx` (`company_id, invoice_id`, migration 0037); `payables_company_id_document_idx` (migration 0036) permanece para o fallback de exclusão de contas legadas.
+- A consulta usa o índice `payables_company_id_invoice_id_idx` (`company_id, invoice_id`, migration 0037).
 - Contas importadas antes da migration 0037 recebem `invoice_id` pelo backfill (prefixo mais longo + mesmo fornecedor em empate); contas sem vínculo não aparecem até serem backfilled ou reimportadas.

@@ -21,6 +21,6 @@
 
 - Aliases são comparados com acentos/maiúsculos/pontuação removidos e são deduplicados antes de criar uma nova distribuidora, evitando identificadores repetidos (como o próprio nome) invalidarem a configuração.
 - Ao usar uma distribuidora cadastrada (ou coincidir por nome/CNPJ), o CNPJ do XML e os identificadores são mesclados de forma persistente à distribuidora.
-- Documento duplicado (`supplierName + document`) é ignorado no mesmo pedido; nota por `accessKey` permanece deduplicada por empresa (`invoices_company_id_access_key_uq`).
+- Documento duplicado (`supplierName + document`) é ignorado no mesmo pedido; se a conta existente estiver sem `invoice_id` (ex.: nota excluída com `on delete set null` e recriada), ela é vinculada à nota atual via `linkPayableToInvoice`. Nota por `accessKey` permanece deduplicada por empresa (`invoices_company_id_access_key_uq`).
 - `createInvoice` tolera violação de unicidade (`23505`) e relê a nota existente para reutilizar seu `id`, evitando erro 500 e mantendo o vínculo das contas.
 - Criação automática de distribuidoras: intencionalmente não acontece; resposta de erro `409` com contexto para o usuário.

@@ -75,9 +75,14 @@ function mapPayableRow(row: unknown): Payable {
 }
 
 export function getInvoiceIssueDateForPayable(
-  payable: { supplierName: string; document: string },
+  payable: { supplierName: string; document: string; invoiceId?: string | null },
   invoices: Invoice[],
 ): string | null {
+  if (payable.invoiceId) {
+    const linked = invoices.find((invoice) => invoice.id === payable.invoiceId);
+    if (linked) return linked.issueDate || null;
+  }
+
   const document = payable.document.trim();
   if (!document) return null;
 
@@ -339,25 +344,23 @@ export async function listAvailableYears(ctx: AuthContext): Promise<number[]> {
   return Array.from(years).sort((a, b) => b - a);
 }
 
-export async function deletePayablesByInvoiceNote(invoice: { id: string; supplierName: string; accessKey: string }, ctx: AuthContext): Promise<void> {
+export async function deletePayablesByInvoiceNote(invoiceId: string, ctx: AuthContext): Promise<void> {
   const { error } = await sb()
     .from('payables')
     .delete()
     .eq('company_id', ctx.companyId)
-    .eq('invoice_id', invoice.id);
+    .eq('invoice_id', invoiceId);
   if (error) throw error;
+}
 
-  // Contas legadas ainda sem vínculo explícito: mantém a limpeza por prefixo.
-  const prefix = invoiceNumberFromAccessKey(invoice.accessKey);
-  if (!prefix) return;
-  const { error: legacyError } = await sb()
+export async function linkPayableToInvoice(payableId: string, invoiceId: string, ctx: AuthContext): Promise<void> {
+  const { error } = await sb()
     .from('payables')
-    .delete()
+    .update({ invoice_id: invoiceId })
     .eq('company_id', ctx.companyId)
-    .eq('supplier_name', invoice.supplierName)
-    .is('invoice_id', null)
-    .like('document', `${prefix}%`);
-  if (legacyError) throw legacyError;
+    .eq('id', payableId)
+    .is('invoice_id', null);
+  if (error) throw error;
 }
 
 export async function getInvoiceSumByYear(year: number, ctx: AuthContext, timezone?: string): Promise<number> {

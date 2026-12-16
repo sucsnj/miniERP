@@ -4,6 +4,15 @@ Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento em [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [1.3.1] - 2026-12-16
+
+### Corrigido
+
+- Exclusão de nota com `deleteAccounts` remove apenas contas com `invoice_id` da nota; removido o fallback por prefixo de `document`, que podia apagar contas de outra nota com número prefixo.
+- Reimportação de XML vincula contas existentes sem `invoice_id` à nota atual (caso de nota excluída sem `deleteAccounts` e recriada).
+- `getInvoiceIssueDateForPayable` usa o `invoiceId` vinculado quando disponível, eliminando a ambiguidade de prefixo na data de emissão.
+- Migration `0037`: backfill ignora `access_key` cujo trecho do número da nota não seja numérico.
+
 ## [1.3.0] - 2026-12-16
 
 ### Adicionado

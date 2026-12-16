@@ -21,6 +21,7 @@ with invoice_prefixes as (
   from public.invoices i
   where i.access_key is not null
     and length(i.access_key) >= 34
+    and substring(i.access_key from 26 for 9) ~ '^[0-9]+$'
 ),
 candidates as (
   select

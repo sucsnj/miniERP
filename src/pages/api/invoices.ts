@@ -76,7 +76,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (body.deleteAccounts) {
       const invoice = await getInvoiceById(String(id), ctx);
       if (invoice) {
-        await deletePayablesByInvoiceNote({ id: invoice.id, supplierName: invoice.supplierName, accessKey: invoice.accessKey }, ctx);
+        await deletePayablesByInvoiceNote(invoice.id, ctx);
       }
     }
     await deleteInvoice(String(id), ctx);
