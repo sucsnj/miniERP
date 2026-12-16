@@ -4,7 +4,7 @@
 
 ## O que faz
 
-- `validateRequired(value, label?)`, `validateEmail`, `validateCurrency`, `validateNumber`, `validateDate`.
+- `validateRequired(value, label?)`, `validateEmail`, `validateCurrency`, `validateNumber`, `validateDate`, `validateUuid`.
 - Todas retornam `ValidationResult` (`{ ok, message }`) com mensagens pt-BR; `validation` é o objeto default.
 
 ## Relações

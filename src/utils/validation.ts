@@ -61,12 +61,23 @@ export function validateDate(input: string): ValidationResult {
   return toDate(input) == null ? fail('Data inválida.') : ok();
 }
 
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Valida um identificador UUID (string). Retorna `{ ok, message }`.
+ */
+export function validateUuid(value: unknown): ValidationResult {
+  const text = typeof value === 'string' ? value.trim() : '';
+  return UUID_PATTERN.test(text) ? ok() : fail('Identificador inválido.');
+}
+
 const validation = {
   validateRequired,
   validateEmail,
   validateCurrency,
   validateNumber,
   validateDate,
+  validateUuid,
 };
 
 export default validation;

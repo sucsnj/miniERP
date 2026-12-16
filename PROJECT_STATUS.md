@@ -6,7 +6,7 @@ Atualizado em: **12/03/2026**
 
 ## Resumo executivo
 
-Sistema de gestão de vendas (Next.js 16 + React 19 + TypeScript + MUI + React Query). Persistência 100% Supabase; SQLite/better-sqlite3/backups removidos. OCR de boletos reabilitado localmente (PDF/imagem, linha digitável). Offline/PWA planejado para depois. Versionamento SemVer ativo (`1.2.0`, `CHANGELOG.md`, `APP_VERSION` exibida em `/settings`).
+Sistema de gestão de vendas (Next.js 16 + React 19 + TypeScript + MUI + React Query). Persistência 100% Supabase; SQLite/better-sqlite3/backups removidos. OCR de boletos reabilitado localmente (PDF/imagem, linha digitável). Offline/PWA planejado para depois. Versionamento SemVer ativo (`1.2.1`, `CHANGELOG.md`, `APP_VERSION` exibida em `/settings`).
 
 ## Estado atual
 
@@ -45,6 +45,7 @@ Sistema de gestão de vendas (Next.js 16 + React 19 + TypeScript + MUI + React Q
 
 - **Fase 5 / deploy:** publicar na Vercel, configurar variáveis de ambiente, validar upload XLSX (`/tmp` ou Storage) e exercitar o fluxo completo em runtime.
 - **Auth/multiempresa/multi-loja:** validação runtime completa antes do rollout definitivo.
+- **Índice de contas por documento:** aplicar `supabase/migrations/0036-payables-document-index.sql` (otimiza a busca por prefixo de documento em `/api/payables/by-invoice`).
 - **Banco do navbar / PIX / auto consolidação / avatars:** aplicar `supabase/migrations/0016-add-user-avatar-url.sql`, `supabase/migrations/0017-add-pix-presets-to-company-settings.sql`, `supabase/migrations/0018-add-auto-consolidation-settings.sql` e `supabase/migrations/0019-create-avatars-storage-bucket.sql`, 
 `supabase/migrations/0020-add-company-store-profile-fields.sql`, 
 `supabase/migrations/0021-add-user-contact-fields.sql`, 

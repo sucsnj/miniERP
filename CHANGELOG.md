@@ -4,6 +4,16 @@ Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento em [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [1.2.1] - 2026-12-16
+
+### Corrigido
+
+- `GET /api/payables/by-invoice`: valida `id` como UUID (evita erro 500 do Postgres com entrada arbitrária) e trata falhas internas com `500` genérico, sem expor detalhes.
+
+### Adicionado
+
+- Índice `payables_company_id_document_idx` (`company_id, document text_pattern_ops`, migration `0036`) para a busca por prefixo de documento conforme a base cresce.
+
 ## [1.2.0] - 2026-12-16
 
 ### Adicionado

@@ -12,7 +12,7 @@
 
 ## Relações
 
-- **Usa:** [`/api/payables`](../pages/api/payables.md), [`/api/payables/import`](../pages/api/payables/import.md), [`payablesImport`](./payablesImport.md)
+- **Usa:** [`/api/payables`](../pages/api/payables.md), [`/api/payables/by-invoice`](../pages/api/payables/by-invoice.md), [`/api/payables/import`](../pages/api/payables/import.md), [`payablesImport`](./payablesImport.md)
 - **Usado por:** componentes/páginas de Contas a Pagar ([`docs/src/pages/payables.md`](../pages/payables.md))
 
 ## Notas
