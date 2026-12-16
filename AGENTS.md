@@ -45,7 +45,9 @@ Este projeto tem documentação estruturada em `docs/`. **Não releia código se
   - **MAJOR** (`x.0.0`): mudança incompatível/quebra de contrato.
   - **MINOR** (`1.x.0`): nova funcionalidade compatível.
   - **PATCH** (`1.0.x`): correção de bug/ajuste compatível sem nova funcionalidade.
+- **Sempre que necessário**, o agente deve atualizar a versão do app conforme essas regras (sincronizar `package.json`, `CHANGELOG.md` e docs afetados; `APP_VERSION` reflete o `package.json`).
 - Na entrega: atualizar `package.json` + `CHANGELOG.md` + (se aplicável) doc afetado; rodar as checagens do projeto.
+- **Ao concluir uma tarefa sem erros**, o agente deve sugerir uma mensagem de commit curta, em pt-BR.
 
 ### Conflito com as regras
 
