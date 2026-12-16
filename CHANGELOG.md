@@ -4,6 +4,13 @@ Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento em [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [1.1.1] - 2026-12-16
+
+### Alterado
+
+- `/payables` · Resumo: card "Resumo" renomeado para "Resumo geral" e coluna "Acumulado anual" renomeada para "Acumulado".
+- `/payables` · Totais por distribuidora: formatação/estilização alinhada ao card "Totais e contadores" (linhas com separador, badge de quantidade e valor à direita).
+
 ## [1.1.0] - 2026-12-16
 
 ### Adicionado

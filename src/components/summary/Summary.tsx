@@ -69,7 +69,7 @@ const Summary: React.FC<SummaryProps> = ({ accountsYear, year, month, setYear, s
         <div>
             <Panel className={summaryStyles.summaryPanel}>
                 <div className={styles.panelHeader}>
-                    <h2>Resumo</h2>
+                    <h2>Resumo geral</h2>
                     <span className={styles.statusChip}>Atualização automática</span>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'stretch' }}>
@@ -89,7 +89,7 @@ const Summary: React.FC<SummaryProps> = ({ accountsYear, year, month, setYear, s
                                         <span className="badge">{summary.pendingCount}</span>
                                     </div>
                                     <div className={`${summaryStyles.summaryRow}`}>
-                                        <strong>Acumulado anual</strong>
+                                        <strong>Acumulado</strong>
                                         <span className="badge">{summary.totalCount}</span>
                                     </div>
                                 </td>

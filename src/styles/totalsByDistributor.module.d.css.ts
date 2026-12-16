@@ -1,6 +1,5 @@
 declare const styles: {
-  readonly "small": string;
-  readonly "summaryCard": string;
+  readonly "cardHeader": string;
 };
 export = styles;
 
