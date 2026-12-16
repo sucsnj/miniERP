@@ -4,6 +4,12 @@ Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento em [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [1.3.2] - 2026-12-16
+
+### Corrigido
+
+- `/api/invoices`: valida `id` como UUID no `GET ?id=` e no `DELETE { id }`, retornando `400` em vez de erro 500 do Postgres para entrada inválida.
+
 ## [1.3.1] - 2026-12-16
 
 ### Corrigido

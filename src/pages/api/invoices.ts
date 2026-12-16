@@ -10,6 +10,7 @@ import {
 } from '../../database/payablesRepository';
 import parseNumber from '../../utils/number';
 import { isAdmin, requireApiAuth } from '../../utils/serverAuth';
+import { validateUuid } from '../../utils/validation';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapInvoice(inv: any) {
@@ -33,7 +34,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (req.method === 'GET') {
     const { year: yearParam, month: monthParam, id, amount: amountParam } = req.query;
     if (id) {
-      const invoice = await getInvoiceById(String(id), ctx);
+      const idCheck = validateUuid(id);
+      if (!idCheck.ok) return res.status(400).json({ error: idCheck.message });
+      const invoice = await getInvoiceById(String(id).trim(), ctx);
       if (!invoice) return res.status(404).json({ error: 'Nota não encontrada' });
       return res.status(200).json(mapInvoice(invoice));
     }
@@ -73,13 +76,16 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const body = req.body ?? {};
     const id = body.id;
     if (!id) return res.status(400).json({ error: 'ID é obrigatório para exclusão' });
+    const idCheck = validateUuid(id);
+    if (!idCheck.ok) return res.status(400).json({ error: idCheck.message });
+    const invoiceId = String(id).trim();
     if (body.deleteAccounts) {
-      const invoice = await getInvoiceById(String(id), ctx);
+      const invoice = await getInvoiceById(invoiceId, ctx);
       if (invoice) {
         await deletePayablesByInvoiceNote(invoice.id, ctx);
       }
     }
-    await deleteInvoice(String(id), ctx);
+    await deleteInvoice(invoiceId, ctx);
     return res.status(200).json({ changes: 1 });
   }
 

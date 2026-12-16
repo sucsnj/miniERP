@@ -4,9 +4,9 @@
 
 ## O que faz
 
-- `GET`: por `id` (404 se não existir), por `valor` (404 se não encontrar) ou por período (`ano` obrigatório + `mes` opcional). A resposta inclui `createdAt` (data de importação).
+- `GET`: por `id` (`400` se não for UUID; 404 se não existir), por `valor` (404 se não encontrar) ou por período (`ano` obrigatório + `mes` opcional). A resposta inclui `createdAt` (data de importação).
 - `POST { distribuidora, chave, dataEmissao, valorNota }`: cria e responde `201 { id }`.
-- `DELETE { id, deleteAccounts? }`: exclui e responde `200 { changes }`; com `deleteAccounts`, remove antes as contas vinculadas por `invoice_id`; demais métodos → `405` (`Allow: GET, POST, DELETE`).
+- `DELETE { id, deleteAccounts? }`: exclui e responde `200 { changes }`; `400` se `id` ausente ou não for UUID; com `deleteAccounts`, remove antes as contas vinculadas por `invoice_id`; demais métodos → `405` (`Allow: GET, POST, DELETE`).
 
 ## Relações
 
