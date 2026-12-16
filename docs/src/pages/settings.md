@@ -21,10 +21,11 @@
 - Ao recarregar `/settings`, se o PIX vigente coincidir com um preset, a seleção e o campo "Apelido do preset" são restaurados; se não coincidir, o campo fica vazio.
 - Cada preset tem botão de lixeira para excluí-lo compartilhadamente da empresa.
 - "Limpar dados PIX" zera o PIX vigente e os campos do formulário explicitamente (inclui autofill do browser via `autoComplete="off"`), sem apagar presets.
+- Exibe a versão atual do app (`APP_VERSION`) de forma discreta no rodapé da página.
 
 ## Relações
 
-- **Usa:** `src/contexts/SettingsContext.tsx`, `src/services/settingsService.ts`, `src/contexts/ThemeContext.tsx`, `src/contexts/AuthContext.tsx`, `Masonry`, `DistributorSettings`, componentes comuns de layout.
+- **Usa:** `src/contexts/SettingsContext.tsx`, `src/services/settingsService.ts`, `src/contexts/ThemeContext.tsx`, `src/contexts/AuthContext.tsx`, `Masonry`, `DistributorSettings`, `src/utils/appVersion.ts`, componentes comuns de layout.
 - **Acessada por:** link de configurações na [Nav](../components/common/Nav.md).
 
 ## Notas

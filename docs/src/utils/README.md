@@ -20,7 +20,8 @@
 | [serverAuth.md](./serverAuth.md) | Helpers server-only de autenticação e sessão. |
 | [edit.md](./edit.md) | Regra de janela de edição de vendas (2 dias). |
 | [focus.md](./focus.md) | Focus trap para modais. |
-| [formatter.md](./formatter.md) | Formatação/arredondamento monetário. |
+| [appVersion.md](./appVersion.md) | Versão atual do app (`APP_VERSION`) lida do `package.json`. |
+| [formatter.md](./formatter.md) | Formatação/máscara monetária BRL. |
 | [forms.md](./forms.md) | Realce e mostrar/ocultar campos de formulário. |
 | [layout.md](./layout.md) | Estilos inline compartilhados de layout masonry. |
 | [number.md](./number.md) | Parsing de números e moeda. |

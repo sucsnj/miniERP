@@ -1,0 +1,31 @@
+# Changelog
+
+Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
+
+Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento em [Semantic Versioning](https://semver.org/lang/pt-BR/).
+
+## [1.0.0] - 2026-12-03
+
+Consolidação do primeiro release estável do MiniERP. A versão `1.0.0` marca o estado atual do produto: base multi-tenant em Supabase, fluxos principais de vendas/estoque/contas operacionais e documentação/validações do projeto consolidadas (não houve releases semânticos anteriores; `0.1.0` era apenas placeholder inicial do pacote).
+
+### Adicionado
+
+- **Base do app e persistência**: aplicação Next.js + React + TypeScript com migração do armazenamento local para Supabase/Postgres (schema, RLS/RPCs e remoção do legado SQLite/better-sqlite3).
+- **Autenticação e multi-tenant**: login por apelido/e-mail, bootstrap do primeiro admin, sessões com rotação/sliding, contexto de autenticação, papéis (`admin`/`merchant`), isolamento por empresa/loja e gestão administrativa de empresas, lojas e vendedores.
+- **Vendas e histórico**: registro diário de vendas, edição/exclusão com regras de janela, totais, gráfico, histórico, resumo/consolidação mensal, exportações, idempotência no registro e melhorias de UX/foco no fluxo de lançamento.
+- **Catálogo, estoque e cadastro**: produtos/serviços, categorias, marcas, fornecedores, unidades, movimentações de estoque, importação de itens por XML, código interno automático e cadastro rápido.
+- **Contas a pagar e notas**: gestão de contas, importação de XML de NF-e, notas/invoices, filtros persistidos, locais/meios de pagamento, observações, status, detalhes de nota, emissão vinculada e melhorias de pagamento.
+- **PIX**: geração de QR Code PIX, presets compartilhados por empresa, dados PIX em configurações e fluxo de registro pelo modal PIX.
+- **Tabela de medicamentos (CMED)**: upload/consulta local-first da planilha CMED (IndexedDB), normalização de cabeçalhos pt-BR, detecção da aba relevante, UF de referência e histórico de buscas.
+- **Configurações e perfil**: configurações por empresa com overrides locais (tema, fuso, recentes, foco, zoom da interface, auto consolidação, campos de venda), perfil do usuário/admin com avatar e dados de contato.
+- **OCR de boletos**: leitura local de linha digitável (imagem/PDF) com histórico local.
+- **Qualidade e documentação**: padronização de nomenclatura/estrutura, documentação espelhada em `docs/src/`, ADRs, scripts de checagem (docs, encoding, CSS modules) e regras operacionais em `AGENTS.md`.
+
+### Alterado
+
+- Normalização de identificadores/rotas para inglês e refinamentos de layout/UX nas telas principais (vendas, contas a pagar, configurações, tabela, navegação mobile).
+- Máscaras monetárias BRL (pt-BR, 2 casas) em campos de valor e correção da leitura de decimais em XML NF-e.
+
+### Corrigido
+
+- Ajustes de autenticação/sessão expirada, isolamento multi-tenant, importações XML/notas, datas/fuso, cache/invalidação React Query, layout responsivo/masonry e regressões de fluxo em vendas/contas.

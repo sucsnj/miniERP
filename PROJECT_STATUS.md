@@ -2,11 +2,11 @@
 
 > Fonte da verdade sobre o **estado atual** e o que está **pendente/futuro**. Não registra histórico: decisões e mudanças passadas ficam em `docs/` (ADRs e docs de código) e no histórico do Git. Todo agente deve ler antes de trabalhar e atualizar ao final de cada mudança.
 
-Atualizado em: **03/12/2026**
+Atualizado em: **12/03/2026**
 
 ## Resumo executivo
 
-Sistema de gestão de vendas (Next.js 16 + React 19 + TypeScript + MUI + React Query). Persistência 100% Supabase; SQLite/better-sqlite3/backups removidos. OCR de boletos reabilitado localmente (PDF/imagem, linha digitável). Offline/PWA planejado para depois.
+Sistema de gestão de vendas (Next.js 16 + React 19 + TypeScript + MUI + React Query). Persistência 100% Supabase; SQLite/better-sqlite3/backups removidos. OCR de boletos reabilitado localmente (PDF/imagem, linha digitável). Offline/PWA planejado para depois. Versionamento SemVer ativo (`1.0.0`, `CHANGELOG.md`, `APP_VERSION` exibida em `/settings`).
 
 ## Estado atual
 

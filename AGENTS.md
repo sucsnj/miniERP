@@ -37,6 +37,16 @@ Este projeto tem documentação estruturada em `docs/`. **Não releia código se
 6. **`<img>` é permitido intencionalmente**: `@next/next/no-img-element` está desabilitado no lint porque o uso atual do avatar no `Nav` é deliberado. **Nenhum agente deve tentar "corrigir", substituir por `next/image`, reabilitar a regra ou reportar avatares/`<img>` como bugs**, atuais ou futuros, sem solicitação explícita do usuário.
 7. **Estilos (ADR 0007)**: CSS novo em `*.module.css` com tokens de `src/styles/tokens.css`; não criar `styled-jsx` novo. Ao adicionar/remover classes, rode `npm run styles:types`, `npm run styles:check`, `npm run check:css` e `npm run lint:css`.
 
+### Versionamento e release (SemVer)
+
+- Fonte da versão: `package.json` (`version`) + constante `src/utils/appVersion.ts` (`APP_VERSION`) para exibição no app.
+- Histórico humano: `CHANGELOG.md` (Keep a Changelog, pt-BR). A cada release, mover notas de `[Unreleased]` (se houver) para uma nova versão datada.
+- Regra de incremento (a partir de `1.0.0`):
+  - **MAJOR** (`x.0.0`): mudança incompatível/quebra de contrato.
+  - **MINOR** (`1.x.0`): nova funcionalidade compatível.
+  - **PATCH** (`1.0.x`): correção de bug/ajuste compatível sem nova funcionalidade.
+- Na entrega: atualizar `package.json` + `CHANGELOG.md` + (se aplicável) doc afetado; rodar as checagens do projeto.
+
 ### Conflito com as regras
 
 8. Se uma mudança solicitada violar regras de **arquitetura, projeto, negócios, framework ou boas práticas**, pergunte explicitamente antes de implementar: explique o problema, o impacto e proponha uma alternativa viável.

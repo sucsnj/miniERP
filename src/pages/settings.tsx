@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import { FormEvent, useEffect, useRef, useState, useMemo } from 'react';
 import PageShell from '@/components/common/PageShell';
+import { APP_VERSION } from '../utils/appVersion';
 import PageHeader from '@/components/common/PageHeader';
 import Panel from '@/components/common/Panel';
 import PanelHeader from '@/components/common/PanelHeader';
@@ -579,6 +580,9 @@ const SettingsPage = () => {
             </Panel>
           </form>
         </Masonry>
+        <p style={{ marginTop: '16px', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'right' }}>
+          Versão {APP_VERSION}
+        </p>
       </PageShell>
     </>
   );
