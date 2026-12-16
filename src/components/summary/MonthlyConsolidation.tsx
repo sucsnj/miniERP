@@ -42,10 +42,15 @@ const MonthlyConsolidation: React.FC<MonthlyConsolidationProps> = ({ accounts })
                 const d = parseDate(`${a.dueDate}T00:00:00`);
                 return d.month() + 1 === monthIndex;
             });
+            const paidAccounts = accountsInMonth.filter((a) => a.status === 'Pago');
+            const pendingAccounts = accountsInMonth.filter((a) => a.status === 'Pendente');
             return {
                 month: monthIndex,
-                paid: accountsInMonth.filter((a) => a.status === 'Pago').reduce((s, a) => s + a.amount, 0),
-                pending: accountsInMonth.filter((a) => a.status === 'Pendente').reduce((s, a) => s + a.amount, 0),
+                paid: paidAccounts.reduce((s, a) => s + a.amount, 0),
+                pending: pendingAccounts.reduce((s, a) => s + a.amount, 0),
+                paidCount: paidAccounts.length,
+                pendingCount: pendingAccounts.length,
+                totalCount: accountsInMonth.length,
             };
         });
     }, [accounts, effectiveYear]);
@@ -72,9 +77,24 @@ const MonthlyConsolidation: React.FC<MonthlyConsolidationProps> = ({ accounts })
                     <tbody>
                         {months.map((m) => (
                             <tr key={m.month}>
-                                <td>{capitalize(formatMonthName(m.month))}</td>
-                                <td>R$ {formatCurrency(m.paid, 2)}</td>
-                                <td>R$ {formatCurrency(m.pending, 2)}</td>
+                                <td>
+                                    {capitalize(formatMonthName(m.month))}
+                                    <span className="badge" style={{ marginLeft: '6px' }} title={`${m.totalCount} conta(s) no mês`} aria-label={`${m.totalCount} contas no mês`}>
+                                        {m.totalCount}
+                                    </span>
+                                </td>
+                                <td>
+                                    R$ {formatCurrency(m.paid, 2)}
+                                    <span className="badge" style={{ marginLeft: '6px' }} title={`${m.paidCount} conta(s) paga(s)`} aria-label={`${m.paidCount} contas pagas`}>
+                                        {m.paidCount}
+                                    </span>
+                                </td>
+                                <td>
+                                    R$ {formatCurrency(m.pending, 2)}
+                                    <span className="badge" style={{ marginLeft: '6px' }} title={`${m.pendingCount} conta(s) pendente(s)`} aria-label={`${m.pendingCount} contas pendentes`}>
+                                        {m.pendingCount}
+                                    </span>
+                                </td>
                             </tr>
                         ))}
                     </tbody>

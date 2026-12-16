@@ -4,6 +4,12 @@ Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento em [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [1.1.0] - 2026-12-16
+
+### Adicionado
+
+- `/payables` · Consolidação mensal: badges com a contagem de contas por mês (total no mês, pagas e pendentes), respeitando o ano selecionado.
+
 ## [1.0.0] - 2026-12-03
 
 Consolidação do primeiro release estável do MiniERP. A versão `1.0.0` marca o estado atual do produto: base multi-tenant em Supabase, fluxos principais de vendas/estoque/contas operacionais e documentação/validações do projeto consolidadas (não houve releases semânticos anteriores; `0.1.0` era apenas placeholder inicial do pacote).
