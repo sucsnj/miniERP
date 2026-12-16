@@ -9,6 +9,7 @@
 - Registra `payment_source` na conta; `pay_payable_with_source` atualiza pagamento e lista de opções da empresa atomicamente. `updatePayable` também grava `payment_source` quando o campo é informado (edição inline de contas pagas).
 - Lista, cria e exclui notas fiscais (`invoices`), busca por valor, soma por ano e filtro por período; `access_key` é único por empresa.
 - `getInvoiceIssueDateForPayable` resolve a `issue_date` da nota de uma conta comparando o prefixo de `document` (número, via `invoiceNumberFromAccessKey` de `src/utils/payables.ts`) + sufixo de sequência, priorizando o maior prefixo e a distribuidora correspondente.
+- `listPayablesByInvoice(invoiceId, ctx)` busca a nota por id, deriva o prefixo do `access_key` e consulta apenas as contas da empresa com `document` iniciando nesse prefixo, validando o sufixo numérico em código.
 - Gerencia histórico de busca de medicamentos: buscar, salvar (upsert + poda para 25), listar recentes e limpar.
 - A partir da ADR 0013 Fase 3, as funções recebem `AuthContext` e filtram/escrevem por `company_id`.
 

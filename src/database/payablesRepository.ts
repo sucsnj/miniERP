@@ -55,6 +55,23 @@ export interface Invoice {
   createdAt: string;
 }
 
+function mapPayableRow(row: unknown): Payable {
+  const r = asRecord(row);
+  return {
+    id: String(r.id),
+    supplierName: String(r.supplier_name ?? ''),
+    amount: toNumber(r.amount),
+    dueDate: String(r.due_date ?? ''),
+    document: String(r.document ?? ''),
+    status: String(r.status ?? 'PENDING').toUpperCase() === 'PAID' ? 'PAID' : 'PENDING',
+    bankNotes: toStringOrNull(r.bank_notes),
+    paymentSource: String(r.payment_source ?? ''),
+    paidAt: toStringOrNull(r.paid_at),
+    createdAt: String(r.created_at ?? ''),
+    updatedAt: toStringOrNull(r.updated_at) ?? undefined,
+  };
+}
+
 export function getInvoiceIssueDateForPayable(
   payable: { supplierName: string; document: string },
   invoices: Invoice[],
@@ -114,63 +131,39 @@ export async function listPayablesByPeriod(year: number, month: number | undefin
     .order('due_date', { ascending: false })
     .order('created_at', { ascending: false });
   if (error) throw error;
-  return asArray(data).map((row) => {
-    const r = asRecord(row);
-    return {
-      id: String(r.id),
-      supplierName: String(r.supplier_name ?? ''),
-      amount: toNumber(r.amount),
-      dueDate: String(r.due_date ?? ''),
-      document: String(r.document ?? ''),
-      status: String(r.status ?? 'PENDING').toUpperCase() === 'PAID' ? 'PAID' : 'PENDING',
-      bankNotes: toStringOrNull(r.bank_notes),
-      paymentSource: String(r.payment_source ?? ''),
-      paidAt: toStringOrNull(r.paid_at),
-      createdAt: String(r.created_at ?? ''),
-      updatedAt: toStringOrNull(r.updated_at) ?? undefined,
-    };
-  });
+  return asArray(data).map(mapPayableRow);
 }
 
 export async function listAllPayables(ctx: AuthContext): Promise<Payable[]> {
   const { data, error } = await sb().from('payables').select('*').eq('company_id', ctx.companyId).order('due_date', { ascending: false }).order('created_at', { ascending: false });
   if (error) throw error;
-  return asArray(data).map((row) => {
-    const r = asRecord(row);
-    return {
-      id: String(r.id),
-      supplierName: String(r.supplier_name ?? ''),
-      amount: toNumber(r.amount),
-      dueDate: String(r.due_date ?? ''),
-      document: String(r.document ?? ''),
-      status: String(r.status ?? 'PENDING').toUpperCase() === 'PAID' ? 'PAID' : 'PENDING',
-      bankNotes: toStringOrNull(r.bank_notes),
-      paymentSource: String(r.payment_source ?? ''),
-      paidAt: toStringOrNull(r.paid_at),
-      createdAt: String(r.created_at ?? ''),
-      updatedAt: toStringOrNull(r.updated_at) ?? undefined,
-    };
-  });
+  return asArray(data).map(mapPayableRow);
+}
+
+export async function listPayablesByInvoice(invoiceId: string, ctx: AuthContext): Promise<Payable[]> {
+  const invoice = await getInvoiceById(invoiceId, ctx);
+  if (!invoice) return [];
+
+  const prefix = invoiceNumberFromAccessKey(invoice.accessKey);
+  if (!prefix) return [];
+
+  const { data, error } = await sb()
+    .from('payables')
+    .select('*')
+    .eq('company_id', ctx.companyId)
+    .like('document', `${prefix}%`)
+    .order('due_date', { ascending: true });
+  if (error) throw error;
+
+  return asArray(data)
+    .map(mapPayableRow)
+    .filter((payable) => /^[1-9]\d*$/.test(payable.document.trim().slice(prefix.length)));
 }
 
 export async function getPayableById(id: string, ctx: AuthContext): Promise<Payable | null> {
   const { data, error } = await sb().from('payables').select('*').eq('company_id', ctx.companyId).eq('id', id).maybeSingle();
   if (error) throw error;
-  if (!data) return null;
-  const r = asRecord(data);
-  return {
-    id: String(r.id),
-    supplierName: String(r.supplier_name ?? ''),
-    amount: toNumber(r.amount),
-    dueDate: String(r.due_date ?? ''),
-    document: String(r.document ?? ''),
-    status: String(r.status ?? 'PENDING').toUpperCase() === 'PAID' ? 'PAID' : 'PENDING',
-    bankNotes: toStringOrNull(r.bank_notes),
-    paymentSource: String(r.payment_source ?? ''),
-    paidAt: toStringOrNull(r.paid_at),
-    createdAt: String(r.created_at ?? ''),
-    updatedAt: toStringOrNull(r.updated_at) ?? undefined,
-  };
+  return data ? mapPayableRow(data) : null;
 }
 
 export async function createPayable(input: {

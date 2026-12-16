@@ -8,6 +8,7 @@
 - Envia e recebe payloads tipados; `parseResponse<T>` lanca `Error` em `!response.ok` para as mutations usarem rollback.
 - importações: `importAccountsFromXml` (legacy, 1ª via); `importPayablesXml` sem lançar erro em 409 — devolve `{ sucesso: false, code: 'DISTRIBUTOR_NOT_FOUND', xmlDistributorName, availableDistributors }` para UI completar.
 - `fetchAccounts` mapeia a resposta para `AccountDetails` e lanca erro em falha.
+- `fetchAccountsByInvoice(invoiceId)` consulta `/api/payables/by-invoice?id=` e retorna somente as contas vinculadas à nota.
 
 ## Relações
 

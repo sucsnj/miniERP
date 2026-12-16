@@ -104,6 +104,7 @@ Este arquivo é o ponto de partida para navegar pela documentação do projeto.
 - [src/pages/api/invoices.md](src/pages/api/invoices.md) - consulta de notas fiscais.
 - [src/pages/api/monthly-sales.md](src/pages/api/monthly-sales.md) - relatórios de vendas mensais.
 - [src/pages/api/payables.md](src/pages/api/payables.md) - CRUD de contas a pagar (listar, criar, pagar, cancelar, atualizar, excluir).
+- [src/pages/api/payables/by-invoice.md](src/pages/api/payables/by-invoice.md) - contas vinculadas a uma nota fiscal (por `invoiceId`).
 
 ### Produtos e Estoque
 

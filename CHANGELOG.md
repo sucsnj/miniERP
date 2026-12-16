@@ -4,6 +4,17 @@ Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento em [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [1.2.0] - 2026-12-16
+
+### Adicionado
+
+- `GET /api/payables/by-invoice?id=`: retorna somente as contas vinculadas a uma nota fiscal, isoladas por empresa, com validação do prefixo + sufixo do documento.
+- `fetchAccountsByInvoice` em `src/services/payablesService.ts`.
+
+### Alterado
+
+- `/payables` · Detalhes da nota: usa o endpoint dedicado (chave tenant `payables/by-invoice/<id>`) em vez de reutilizar a tabela inteira de contas; abertura mais leve conforme a base cresce.
+
 ## [1.1.3] - 2026-12-16
 
 ### Corrigido

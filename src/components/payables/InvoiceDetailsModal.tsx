@@ -3,8 +3,8 @@ import { useQuery } from '@tanstack/react-query';
 import AppModalShell from '@/components/common/AppModalShell';
 import { Skeleton } from '@/components/common/Skeleton';
 import { fetchInvoiceById, type InvoiceDetails } from '../../services/invoicesService';
-import type { AccountDetails } from '../../services/payablesService';
-import { invoiceNumberFromAccessKey, isPayableFromInvoice } from '../../utils/payables';
+import { fetchAccountsByInvoice, type AccountDetails } from '../../services/payablesService';
+import { invoiceNumberFromAccessKey } from '../../utils/payables';
 import { identityFromUser, tenantQueryKey } from '../../utils/queryKeys';
 import { useAuth } from '../../contexts/AuthContext';
 import { formatCurrency } from '../../utils/formatter';
@@ -15,11 +15,10 @@ import styles from '../../styles/payables.module.css';
 
 interface InvoiceDetailsModalProps {
   invoiceId: string | null;
-  accounts: AccountDetails[];
   onClose: () => void;
 }
 
-const InvoiceDetailsModal: React.FC<InvoiceDetailsModalProps> = ({ invoiceId, accounts, onClose }) => {
+const InvoiceDetailsModal: React.FC<InvoiceDetailsModalProps> = ({ invoiceId, onClose }) => {
   const { user } = useAuth();
   const identity = user ? identityFromUser(user) : null;
   const isOpen = Boolean(invoiceId);
@@ -33,14 +32,20 @@ const InvoiceDetailsModal: React.FC<InvoiceDetailsModalProps> = ({ invoiceId, ac
     ...LIVE_TENANT_QUERY_OPTIONS,
   });
 
-  const invoice = invoiceQuery.data ?? null;
-  const linkedAccounts = invoice
-    ? accounts
-        .filter((account) => isPayableFromInvoice(account, invoice))
-        .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
-    : [];
+  const accountsQuery = useQuery<AccountDetails[]>({
+    queryKey: identity && invoiceId
+      ? tenantQueryKey(identity, 'payables', 'by-invoice', invoiceId)
+      : ['payables', 'by-invoice', 'disabled', invoiceId],
+    enabled: Boolean(identity && invoiceId),
+    queryFn: () => fetchAccountsByInvoice(invoiceId as string),
+    ...LIVE_TENANT_QUERY_OPTIONS,
+  });
 
-  const isLoading = isOpen && invoiceQuery.isLoading;
+  const invoice = invoiceQuery.data ?? null;
+  const linkedAccounts = [...(accountsQuery.data ?? [])]
+    .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+
+  const isLoading = isOpen && (invoiceQuery.isLoading || accountsQuery.isLoading);
   const isEmpty = !isLoading && !invoice;
 
   return (

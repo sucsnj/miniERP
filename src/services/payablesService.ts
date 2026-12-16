@@ -154,6 +154,13 @@ export const fetchAccounts = async (year?: number, month?: number): Promise<Acco
   return (Array.isArray(rows) ? rows : []).map(mapAccount);
 };
 
+export const fetchAccountsByInvoice = async (invoiceId: string): Promise<AccountDetails[]> => {
+  const params = new URLSearchParams({ id: invoiceId });
+  const response = await fetch(`/api/payables/by-invoice?${params.toString()}`);
+  const rows = await parseResponse<Array<Record<string, unknown>>>(response);
+  return (Array.isArray(rows) ? rows : []).map(mapAccount);
+};
+
 export const payAccount = async (id: string | number, paymentSource = '') => {
   const response = await fetch('/api/payables', {
     method: 'POST',

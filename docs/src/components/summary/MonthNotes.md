@@ -13,13 +13,12 @@
 interface MonthNotesProps {
   year: number; month: number;
   setYear: (year: number) => void; setMonth: (month: number) => void;
-  accounts: AccountDetails[];
 }
 ```
 
 ## Relações
 
-- **Usa:** React Query, `fetchInvoicesByPeriod`/`InvoiceDetails` (`src/services/invoicesService.ts`), `AccountDetails` (`src/services/payablesService.ts`), `useDeleteInvoice` (`src/hooks/usePayablesMutations.ts`), [ConfirmDialog](../common/ConfirmDialog.md), [InvoiceDetailsModal](../../components/payables/InvoiceDetailsModal.md), `formatCurrency` (`src/utils/formatter.tsx`), `formatDateString`/`getCurrentYear` (`src/utils/date.ts`).
+- **Usa:** React Query, `fetchInvoicesByPeriod`/`InvoiceDetails` (`src/services/invoicesService.ts`), `useDeleteInvoice` (`src/hooks/usePayablesMutations.ts`), [ConfirmDialog](../common/ConfirmDialog.md), [InvoiceDetailsModal](../../components/payables/InvoiceDetailsModal.md), `formatCurrency` (`src/utils/formatter.tsx`), `formatDateString`/`getCurrentYear` (`src/utils/date.ts`).
 - **Usado por:** [Summary](./Summary.md).
 
 ## Notas
